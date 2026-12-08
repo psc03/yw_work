@@ -1,0 +1,4791 @@
+{
+  "source_file": "cases.jsonl",
+  "source_field": "normal_bboxes_2d.undrivable",
+  "coordinate_system": {
+    "range": [
+      0,
+      1
+    ],
+    "origin": "top_left",
+    "x_direction": "right",
+    "y_direction": "down",
+    "point_order": [
+      "x",
+      "y"
+    ],
+    "pixel_conversion": "u = x * image_width; v = y * image_height"
+  },
+  "count": 159,
+  "annotations": [
+    {
+      "id": "undrivable_001",
+      "scene_id": "003_fuxiang1230_50cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1771491980833332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/parking_data/rosbag_analysis_data/2030lab_141cases/003_fuxiang1230/picture/cam_11/1771491980833332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "土地",
+      "undrivable": [
+        [
+          0.5089518229166666,
+          0.49348958333333337
+        ],
+        [
+          0.50732421875,
+          0.5846354166666667
+        ],
+        [
+          0.6109483506944445,
+          0.59765625
+        ],
+        [
+          0.60009765625,
+          0.5032552083333334
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_002",
+      "scene_id": "037_fuxiang2025_50cm",
+      "camera_id": "cam_9",
+      "camera_name": "CAM_FISHEYE_FRONT",
+      "timestamp": 1767426351833333,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/parking_data/rosbag_analysis_data/2030lab_141cases/037_fuxiang2025/picture/cam_9/1767426351833333.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "负台阶",
+      "undrivable": [
+        [
+          0.3678927951388889,
+          0.626953125
+        ],
+        [
+          0.3299153645833333,
+          0.7571614583333333
+        ],
+        [
+          0.675509982638889,
+          0.7579752604166666
+        ],
+        [
+          0.6451280381944444,
+          0.6204427083333333
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_003",
+      "scene_id": "041_fuxiang2025_50cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1757134495533332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/parking_data/rosbag_analysis_data/2030lab_141cases/041_fuxiang2025/picture/cam_11/1757134495533332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "负台阶",
+      "undrivable": [
+        [
+          0.43950737847222215,
+          0.6090494791666666
+        ],
+        [
+          0.43743511955899184,
+          0.7150451030927835
+        ],
+        [
+          0.6407877604166665,
+          0.71728515625
+        ],
+        [
+          0.6152886284722221,
+          0.6090494791666666
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_004",
+      "scene_id": "037_fuxiang2025_80cm",
+      "camera_id": "cam_9",
+      "camera_name": "CAM_FISHEYE_FRONT",
+      "timestamp": 1767426351433332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/parking_data/rosbag_analysis_data/2030lab_141cases/037_fuxiang2025/picture/cam_9/1767426351433332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "负台阶",
+      "undrivable": [
+        [
+          0.3581271701388889,
+          0.6025390625
+        ],
+        [
+          0.3385959201388889,
+          0.6904296875
+        ],
+        [
+          0.6082356770833334,
+          0.6969401041666666
+        ],
+        [
+          0.593044704861111,
+          0.6033528645833333
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_005",
+      "scene_id": "041_fuxiang2025_30cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1757134495999998,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/parking_data/rosbag_analysis_data/2030lab_141cases/041_fuxiang2025/picture/cam_11/1757134495999998.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "负台阶",
+      "undrivable": [
+        [
+          0.3787434895833333,
+          0.67333984375
+        ],
+        [
+          0.3543294270833333,
+          0.7750651041666666
+        ],
+        [
+          0.631564670138889,
+          0.802734375
+        ],
+        [
+          0.6136610243055556,
+          0.7067057291666666
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_006",
+      "scene_id": "042_fuxiang2025_50cm",
+      "camera_id": "cam_9",
+      "camera_name": "CAM_FISHEYE_FRONT",
+      "timestamp": 1756982015333332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/parking_data/rosbag_analysis_data/2030lab_141cases/042_fuxiang2025/picture/cam_9/1756982015333332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "负台阶",
+      "undrivable": [
+        [
+          0.18619791666666666,
+          0.71875
+        ],
+        [
+          0.244140625,
+          0.82421875
+        ],
+        [
+          0.4615885416666667,
+          0.5546875
+        ],
+        [
+          0.390625,
+          0.5146484375
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_007",
+      "scene_id": "003_fuxiang1230_80cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1771491980099999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/parking_data/rosbag_analysis_data/2030lab_141cases/003_fuxiang1230/picture/cam_11/1771491980099999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "土地",
+      "undrivable": [
+        [
+          0.5322808159722222,
+          0.4837239583333332
+        ],
+        [
+          0.5230577256944445,
+          0.5602213541666666
+        ],
+        [
+          0.6076931423611112,
+          0.5740559895833333
+        ],
+        [
+          0.60009765625,
+          0.49918619791666663
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_008",
+      "scene_id": "042_fuxiang2025_30cm",
+      "camera_id": "cam_9",
+      "camera_name": "CAM_FISHEYE_FRONT",
+      "timestamp": 1756982015633332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/parking_data/rosbag_analysis_data/2030lab_141cases/042_fuxiang2025/picture/cam_9/1756982015633332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "负台阶",
+      "undrivable": [
+        [
+          0.20182291666666666,
+          0.697265625
+        ],
+        [
+          0.24674479166666666,
+          0.8515625
+        ],
+        [
+          0.4713541666666667,
+          0.5595703125
+        ],
+        [
+          0.3977864583333333,
+          0.5068359375
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_009",
+      "scene_id": "034_fuxiang2025_30cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1753352784766665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/parking_data/rosbag_analysis_data/2030lab_141cases/034_fuxiang2025/picture/cam_11/1753352784766665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "沟渠",
+      "undrivable": [
+        [
+          0.3527018229166667,
+          0.75146484375
+        ],
+        [
+          0.3467339409722222,
+          0.9069010416666667
+        ],
+        [
+          0.660861545138889,
+          0.93212890625
+        ],
+        [
+          0.6505533854166666,
+          0.7726236979166667
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_010",
+      "scene_id": "007_fuxiang1230_80cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1771748888833333,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/parking_data/rosbag_analysis_data/2030lab_141cases/007_fuxiang1230/picture/cam_11/1771748888833333.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "需要语义解（灌木丛）",
+      "undrivable": [
+        [
+          0.37274484536082475,
+          0.44201030927835055
+        ],
+        [
+          0.36576460481099654,
+          0.4838917525773196
+        ],
+        [
+          0.44899054982817865,
+          0.47744845360824745
+        ],
+        [
+          0.4506013745704467,
+          0.4339561855670103
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_011",
+      "scene_id": "007_fuxiang1230_50cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1771748889333332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/parking_data/rosbag_analysis_data/2030lab_141cases/007_fuxiang1230/picture/cam_11/1771748889333332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "需要语义解（灌木丛）",
+      "undrivable": [
+        [
+          0.38724226804123707,
+          0.460534793814433
+        ],
+        [
+          0.38079896907216493,
+          0.5169136597938144
+        ],
+        [
+          0.48067010309278346,
+          0.5072487113402062
+        ],
+        [
+          0.4790592783505154,
+          0.45328608247422675
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_012",
+      "scene_id": "041_fuxiang2025_80cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1757134494899999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/parking_data/rosbag_analysis_data/2030lab_141cases/041_fuxiang2025/picture/cam_11/1757134494899999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "负台阶",
+      "undrivable": [
+        [
+          0.45307074652777773,
+          0.5691731770833333
+        ],
+        [
+          0.42919921875,
+          0.6326497395833333
+        ],
+        [
+          0.5869845360824743,
+          0.6522229381443299
+        ],
+        [
+          0.5805412371134021,
+          0.5853737113402062
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_013",
+      "scene_id": "005_fuxiang1230_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1771469375833332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/parking_data/rosbag_analysis_data/2030lab_141cases/005_fuxiang1230/picture/cam_12/1771469375833332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "土地",
+      "undrivable": [
+        [
+          0.342676116838488,
+          0.5942332474226804
+        ],
+        [
+          0.32177734375,
+          0.6725260416666666
+        ],
+        [
+          0.43408203125,
+          0.7018229166666666
+        ],
+        [
+          0.4500644329896907,
+          0.6240335051546392
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_014",
+      "scene_id": "037_fuxiang2025_30cm",
+      "camera_id": "cam_9",
+      "camera_name": "CAM_FISHEYE_FRONT",
+      "timestamp": 1767426352066666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/parking_data/rosbag_analysis_data/2030lab_141cases/037_fuxiang2025/picture/cam_9/1767426352066666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "负台阶",
+      "undrivable": [
+        [
+          0.3795572916666667,
+          0.6376953125
+        ],
+        [
+          0.3606770833333333,
+          0.8056640625
+        ],
+        [
+          0.7044270833333334,
+          0.78515625
+        ],
+        [
+          0.697265625,
+          0.62890625
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_015",
+      "scene_id": "003_fuxiang1230_30cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1771491981899999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/parking_data/rosbag_analysis_data/2030lab_141cases/003_fuxiang1230/picture/cam_11/1771491981899999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "土地",
+      "undrivable": [
+        [
+          0.47260199652777785,
+          0.5520833333333333
+        ],
+        [
+          0.47422960069444453,
+          0.6497395833333333
+        ],
+        [
+          0.5897894965277779,
+          0.6505533854166666
+        ],
+        [
+          0.5702582465277779,
+          0.5537109374999999
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_016",
+      "scene_id": "007_fuxiang1230_30cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1771748890099999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/parking_data/rosbag_analysis_data/2030lab_141cases/007_fuxiang1230/picture/cam_11/1771748890099999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "需要语义解（灌木丛）",
+      "undrivable": [
+        [
+          0.3689862542955326,
+          0.5225515463917525
+        ],
+        [
+          0.3636168384879725,
+          0.5918170103092784
+        ],
+        [
+          0.4919458762886598,
+          0.5837628865979381
+        ],
+        [
+          0.4897981099656358,
+          0.5144974226804123
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_017",
+      "scene_id": "042_fuxiang2025_80cm",
+      "camera_id": "cam_9",
+      "camera_name": "CAM_FISHEYE_FRONT",
+      "timestamp": 1756982015099999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/parking_data/rosbag_analysis_data/2030lab_141cases/042_fuxiang2025/picture/cam_9/1756982015099999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "负台阶",
+      "undrivable": [
+        [
+          0.20594618055555552,
+          0.66552734375
+        ],
+        [
+          0.2756076388888889,
+          0.74853515625
+        ],
+        [
+          0.4468315972222222,
+          0.53857421875
+        ],
+        [
+          0.3830295138888889,
+          0.48388671875
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_018",
+      "scene_id": "191_fuxiang_80cm",
+      "camera_id": "cam_9",
+      "camera_name": "CAM_FISHEYE_FRONT",
+      "timestamp": 1788697355933332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/parking_data/rosbag_analysis_data/2030lab_141cases/191_fuxiang/picture/cam_9/1788697355933332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.42115162037037035,
+          0.5260416666666666
+        ],
+        [
+          0.3017939814814815,
+          0.5770399305555556
+        ],
+        [
+          0.3249421296296296,
+          0.6801215277777778
+        ],
+        [
+          0.4638310185185185,
+          0.595486111111111
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_019",
+      "scene_id": "191_fuxiang_30cm",
+      "camera_id": "cam_9",
+      "camera_name": "CAM_FISHEYE_FRONT",
+      "timestamp": 1788697357566665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/parking_data/rosbag_analysis_data/2030lab_141cases/191_fuxiang/picture/cam_9/1788697357566665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.6663773148148148,
+          0.5021701388888888
+        ],
+        [
+          0.5679976851851851,
+          0.7115885416666667
+        ],
+        [
+          0.6504629629629629,
+          0.7430555555555556
+        ],
+        [
+          0.7097800925925924,
+          0.5227864583333333
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_020",
+      "scene_id": "009_fuxiang1230_80cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1771474950866665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/parking_data/rosbag_analysis_data/2030lab_141cases/009_fuxiang1230/picture/cam_11/1771474950866665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "土地",
+      "undrivable": [
+        [
+          0.43344907407407407,
+          0.4251302083333333
+        ],
+        [
+          0.421875,
+          0.5770399305555556
+        ],
+        [
+          0.669994212962963,
+          0.5531684027777778
+        ],
+        [
+          0.6446759259259259,
+          0.4229600694444445
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_021",
+      "scene_id": "191_fuxiang_50cm",
+      "camera_id": "cam_9",
+      "camera_name": "CAM_FISHEYE_FRONT",
+      "timestamp": 1788697356766665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/parking_data/rosbag_analysis_data/2030lab_141cases/191_fuxiang/picture/cam_9/1788697356766665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.4269386574074074,
+          0.5900607638888888
+        ],
+        [
+          0.27792245370370366,
+          0.6779513888888888
+        ],
+        [
+          0.3423032407407407,
+          0.8070746527777779
+        ],
+        [
+          0.5028935185185185,
+          0.6660156249999999
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_022",
+      "scene_id": "016_2_50cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1730455801799999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/016_2/picture/cam_10/1730455801799999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.4400684931506849,
+          0.3560573630136986
+        ],
+        [
+          0.4101197271145901,
+          0.43103544928245263
+        ],
+        [
+          0.6184360730593607,
+          0.49946489726027404
+        ],
+        [
+          0.6334189497716894,
+          0.40956763698630133
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_023",
+      "scene_id": "016_2_30cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1730455804599999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/016_2/picture/cam_10/1730455804599999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.4789186507936508,
+          0.41908482142857145
+        ],
+        [
+          0.4429563492063492,
+          0.51953125
+        ],
+        [
+          0.6413690476190477,
+          0.5790550595238095
+        ],
+        [
+          0.6785714285714286,
+          0.47302827380952384
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_024",
+      "scene_id": "006_fuxiang1230_30cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1771583417899999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/parking_data/rosbag_analysis_data/2030lab_141cases/006_fuxiang1230/picture/cam_10/1771583417899999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "土地",
+      "undrivable": [
+        [
+          0.4058702256944444,
+          0.5496419270833333
+        ],
+        [
+          0.3423936631944444,
+          0.6375325520833333
+        ],
+        [
+          0.6033528645833334,
+          0.8377278645833334
+        ],
+        [
+          0.6673719618055556,
+          0.6603190104166666
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_025",
+      "scene_id": "028_1_30cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1730031842066666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/028_1/picture/cam_10/1730031842066666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.36111111111111105,
+          0.5824652777777778
+        ],
+        [
+          0.3907696759259259,
+          0.5010850694444444
+        ],
+        [
+          0.5535300925925924,
+          0.4956597222222222
+        ],
+        [
+          0.564484126984127,
+          0.5869605654761905
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_026",
+      "scene_id": "016_fuxiang1230_30cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1771599693999999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/parking_data/rosbag_analysis_data/2030lab_141cases/016_fuxiang1230/picture/cam_11/1771599693999999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "低照",
+      "undrivable": [
+        [
+          0.54150390625,
+          0.4104817708333333
+        ],
+        [
+          0.45090060763888895,
+          0.46337890625
+        ],
+        [
+          0.6380750868055556,
+          0.7571614583333333
+        ],
+        [
+          0.773708767361111,
+          0.5944010416666666
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_027",
+      "scene_id": "016_2_80cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1730455800399999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/016_2/picture/cam_10/1730455800399999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.45291095890410954,
+          0.3367936643835616
+        ],
+        [
+          0.41489318330071756,
+          0.4082043990541421
+        ],
+        [
+          0.6529884213959556,
+          0.47144844667318975
+        ],
+        [
+          0.6476883561643835,
+          0.3817422945205479
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_028",
+      "scene_id": "031_1_30cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1730106247433332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/031_1/picture/cam_11/1730106247433332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.501062925170068,
+          0.4234693877551021
+        ],
+        [
+          0.5573979591836734,
+          0.4728954081632654
+        ],
+        [
+          0.459608843537415,
+          0.6466836734693879
+        ],
+        [
+          0.37351190476190477,
+          0.5605867346938777
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_029",
+      "scene_id": "031_1_50cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1730106232366666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/031_1/picture/cam_11/1730106232366666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.459608843537415,
+          0.4346301020408164
+        ],
+        [
+          0.4160289115646258,
+          0.3931760204081633
+        ],
+        [
+          0.29591836734693877,
+          0.49681122448979603
+        ],
+        [
+          0.36181972789115646,
+          0.5637755102040817
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_030",
+      "scene_id": "027_2_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1730444769133333,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/027_2/picture/cam_12/1730444769133333.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3459201388888889,
+          0.6779513888888888
+        ],
+        [
+          0.361111111111111,
+          0.587890625
+        ],
+        [
+          0.5882523148148148,
+          0.5911458333333333
+        ],
+        [
+          0.5962094907407407,
+          0.6844618055555556
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_031",
+      "scene_id": "031_1_80cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1730106237399999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/031_1/picture/cam_11/1730106237399999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.38945578231292516,
+          0.40911989795918374
+        ],
+        [
+          0.41815476190476186,
+          0.4426020408163266
+        ],
+        [
+          0.33949829931972786,
+          0.5127551020408164
+        ],
+        [
+          0.30442176870748294,
+          0.4776785714285715
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_032",
+      "scene_id": "027_2_50cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1730444786199999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/027_2/picture/cam_12/1730444786199999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3140914351851852,
+          0.5336371527777778
+        ],
+        [
+          0.3285590277777777,
+          0.497829861111111
+        ],
+        [
+          0.5585937499999999,
+          0.5065104166666666
+        ],
+        [
+          0.5557002314814814,
+          0.5542534722222222
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_033",
+      "scene_id": "037_1_50cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1730433720366666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/037_1/picture/cam_12/1730433720366666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.44579081632653056,
+          0.3517219387755103
+        ],
+        [
+          0.4383503401360544,
+          0.43941326530612257
+        ],
+        [
+          0.6211734693877552,
+          0.44579081632653067
+        ],
+        [
+          0.6084183673469388,
+          0.3676658163265306
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_034",
+      "scene_id": "037_1_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1730433715633331,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/037_1/picture/cam_12/1730433715633331.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.44366496598639454,
+          0.4760841836734695
+        ],
+        [
+          0.43516156462585026,
+          0.5685586734693879
+        ],
+        [
+          0.6488095238095238,
+          0.5685586734693879
+        ],
+        [
+          0.6286139455782312,
+          0.4713010204081634
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_035",
+      "scene_id": "037_1_80cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1730433721466666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/037_1/picture/cam_12/1730433721466666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.461734693877551,
+          0.33577806122448983
+        ],
+        [
+          0.45216836734693877,
+          0.40433673469387765
+        ],
+        [
+          0.6126700680272109,
+          0.41549744897959195
+        ],
+        [
+          0.5999149659863946,
+          0.34693877551020413
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_036",
+      "scene_id": "037_2_80cm",
+      "camera_id": "cam_9",
+      "camera_name": "CAM_FISHEYE_FRONT",
+      "timestamp": 1730433617266666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/037_2/picture/cam_9/1730433617266666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.4149659863945578,
+          0.5845025510204083
+        ],
+        [
+          0.40539965986394555,
+          0.611607142857143
+        ],
+        [
+          0.6052295918367346,
+          0.6211734693877552
+        ],
+        [
+          0.5946003401360545,
+          0.5956632653061226
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_037",
+      "scene_id": "037_3_50cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1730433957799998,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/037_3/picture/cam_12/1730433957799998.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.4362244897959184,
+          0.40911989795918374
+        ],
+        [
+          0.4277210884353741,
+          0.5207270408163266
+        ],
+        [
+          0.6296768707482994,
+          0.5239158163265307
+        ],
+        [
+          0.6094812925170068,
+          0.40911989795918374
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_038",
+      "scene_id": "041_1_30cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1730442199266666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/041_1/picture/cam_11/1730442199266666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.341579861111111,
+          0.693142361111111
+        ],
+        [
+          0.5274884259259259,
+          0.5716145833333333
+        ],
+        [
+          0.4739583333333333,
+          0.4674479166666666
+        ],
+        [
+          0.3054108796296296,
+          0.55859375
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_039",
+      "scene_id": "037_3_80cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1730433964033332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/037_3/picture/cam_12/1730433964033332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.4532312925170068,
+          0.34693877551020413
+        ],
+        [
+          0.4394132653061224,
+          0.42506377551020413
+        ],
+        [
+          0.6084183673469388,
+          0.4346301020408164
+        ],
+        [
+          0.5935374149659864,
+          0.35650510204081637
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_040",
+      "scene_id": "037_3_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1730433975133332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/037_3/picture/cam_12/1730433975133332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3858447488584475,
+          0.41812928082191786
+        ],
+        [
+          0.5321061643835617,
+          0.34107448630136983
+        ],
+        [
+          0.5701530612244898,
+          0.4282525510204082
+        ],
+        [
+          0.42134353741496594,
+          0.535076530612245
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_041",
+      "scene_id": "041_1_50cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1730442198399999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/041_1/picture/cam_11/1730442198399999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3087177579365079,
+          0.6143973214285714
+        ],
+        [
+          0.5629340277777779,
+          0.482638888888889
+        ],
+        [
+          0.5021701388888888,
+          0.3936631944444445
+        ],
+        [
+          0.3010706018518519,
+          0.4848090277777778
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_042",
+      "scene_id": "051_1_80cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1730442202733333,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/051_1/picture/cam_12/1730442202733333.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.19473379629629625,
+          0.4609375
+        ],
+        [
+          0.16185290404040403,
+          0.5500118371212122
+        ],
+        [
+          0.5361689814814814,
+          0.5651041666666667
+        ],
+        [
+          0.4942129629629629,
+          0.4674479166666667
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_043",
+      "scene_id": "062_1_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1730100179866666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/062_1/picture/cam_12/1730100179866666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.5633285984848485,
+          0.4644886363636364
+        ],
+        [
+          0.5207149621212122,
+          0.5603693181818182
+        ],
+        [
+          0.7089251893939394,
+          0.6509232954545455
+        ],
+        [
+          0.7136600378787878,
+          0.5230823863636365
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_044",
+      "scene_id": "027_2_80cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1730444813799997,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/027_2/picture/cam_12/1730444813799997.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3307291666666667,
+          0.449001736111111
+        ],
+        [
+          0.341579861111111,
+          0.419704861111111
+        ],
+        [
+          0.5065104166666666,
+          0.44140625
+        ],
+        [
+          0.5028935185185185,
+          0.4848090277777778
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_045",
+      "scene_id": "064_1_80cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1730015889399999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/064_1/picture/cam_12/1730015889399999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.422466856060606,
+          0.42365056818181823
+        ],
+        [
+          0.41654829545454547,
+          0.48224431818181823
+        ],
+        [
+          0.5917376893939394,
+          0.4662642045454546
+        ],
+        [
+          0.577533143939394,
+          0.4076704545454546
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_046",
+      "scene_id": "051_1_50cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1730442199566666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/051_1/picture/cam_12/1730442199566666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.25839120370370366,
+          0.48806423611111116
+        ],
+        [
+          0.23978061868686862,
+          0.6111702967171718
+        ],
+        [
+          0.5991030092592592,
+          0.6161024305555556
+        ],
+        [
+          0.5737847222222221,
+          0.4913194444444445
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_047",
+      "scene_id": "072_1_80cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1730101952833333,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/072_1/picture/cam_10/1730101952833333.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.36762152777777773,
+          0.7094184027777778
+        ],
+        [
+          0.6439525462962962,
+          0.6671006944444444
+        ],
+        [
+          0.6953124999999999,
+          0.8483072916666666
+        ],
+        [
+          0.37557870370370366,
+          0.8938802083333334
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_048",
+      "scene_id": "041_1_80cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1730442195799999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/041_1/picture/cam_11/1730442195799999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3213252314814815,
+          0.5108506944444444
+        ],
+        [
+          0.4696180555555555,
+          0.4381510416666666
+        ],
+        [
+          0.4428530092592592,
+          0.3882378472222222
+        ],
+        [
+          0.3090277777777777,
+          0.4446614583333333
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_049",
+      "scene_id": "062_1_80cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1730100175799999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/062_1/picture/cam_12/1730100175799999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.7302320075757576,
+          0.47691761363636365
+        ],
+        [
+          0.7160274621212122,
+          0.5248579545454546
+        ],
+        [
+          0.8071732954545454,
+          0.5799005681818182
+        ],
+        [
+          0.8107244318181819,
+          0.5142045454545455
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_050",
+      "scene_id": "062_1_50cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1730100176833333,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/062_1/picture/cam_12/1730100176833333.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.6260653409090909,
+          0.45205965909090917
+        ],
+        [
+          0.6083096590909091,
+          0.5124289772727273
+        ],
+        [
+          0.7645596590909091,
+          0.5958806818181819
+        ],
+        [
+          0.7621922348484849,
+          0.5195312500000001
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_051",
+      "scene_id": "078_2_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1752565268133332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/078_2/picture/cam_12/1752565268133332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3325047348484848,
+          0.7112926136363636
+        ],
+        [
+          0.6047585227272728,
+          0.723721590909091
+        ],
+        [
+          0.5739820075757576,
+          0.6083096590909092
+        ],
+        [
+          0.33960700757575757,
+          0.6029829545454546
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_052",
+      "scene_id": "078_1_30cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1752565020333332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/078_1/picture/cam_10/1752565020333332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.5332754629629629,
+          0.6063368055555556
+        ],
+        [
+          0.5441261574074073,
+          0.744140625
+        ],
+        [
+          0.7423321759259258,
+          0.6888020833333334
+        ],
+        [
+          0.7018229166666665,
+          0.5759548611111112
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_053",
+      "scene_id": "078_1_50cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1752565046299999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/078_1/picture/cam_10/1752565046299999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3715672348484848,
+          0.6828835227272727
+        ],
+        [
+          0.6083096590909091,
+          0.6420454545454546
+        ],
+        [
+          0.5846354166666666,
+          0.5656960227272727
+        ],
+        [
+          0.36683238636363635,
+          0.5923295454545455
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_054",
+      "scene_id": "078_1_80cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1752565051133332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/078_1/picture/cam_10/1752565051133332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.353811553030303,
+          0.6473721590909092
+        ],
+        [
+          0.5846354166666666,
+          0.5976562500000001
+        ],
+        [
+          0.5503077651515152,
+          0.5266335227272727
+        ],
+        [
+          0.3644649621212121,
+          0.5568181818181819
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_055",
+      "scene_id": "078_3_50cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1752565237033332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/078_3/picture/cam_12/1752565237033332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3976089015151515,
+          0.665127840909091
+        ],
+        [
+          0.6331676136363636,
+          0.6793323863636365
+        ],
+        [
+          0.6225142045454546,
+          0.5763494318181819
+        ],
+        [
+          0.41418087121212116,
+          0.5621448863636365
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_056",
+      "scene_id": "078_4_30cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1752564923333332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/078_4/picture/cam_10/1752564923333332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3878761574074074,
+          0.6171875
+        ],
+        [
+          0.3603877314814815,
+          0.7821180555555556
+        ],
+        [
+          0.6056134259259258,
+          0.7625868055555556
+        ],
+        [
+          0.5860821759259258,
+          0.6019965277777778
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_057",
+      "scene_id": "078_3_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1752565230366666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/078_3/picture/cam_12/1752565230366666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.41181344696969696,
+          0.7556818181818182
+        ],
+        [
+          0.6414535984848485,
+          0.7414772727272727
+        ],
+        [
+          0.6106770833333334,
+          0.626065340909091
+        ],
+        [
+          0.40826231060606055,
+          0.6331676136363636
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_058",
+      "scene_id": "078_4_50cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1752564952133332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/078_4/picture/cam_10/1752564952133332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.34079071969696967,
+          0.6811079545454546
+        ],
+        [
+          0.5432054924242424,
+          0.6491477272727273
+        ],
+        [
+          0.5290009469696969,
+          0.5656960227272727
+        ],
+        [
+          0.3478929924242424,
+          0.5799005681818181
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_059",
+      "scene_id": "078_3_80cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1752565239899999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/078_3/picture/cam_12/1752565239899999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.4236505681818182,
+          0.5923295454545455
+        ],
+        [
+          0.6544744318181819,
+          0.6296164772727273
+        ],
+        [
+          0.6438210227272728,
+          0.547940340909091
+        ],
+        [
+          0.4437736742424242,
+          0.5213068181818182
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_060",
+      "scene_id": "108_1_50cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1752547855233332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/108_1/picture/cam_12/1752547855233332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.26367187500000006,
+          0.5996907552083333
+        ],
+        [
+          0.2938368055555556,
+          0.5511532738095238
+        ],
+        [
+          0.4275173611111112,
+          0.5785319010416666
+        ],
+        [
+          0.4275173611111112,
+          0.642822265625
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_061",
+      "scene_id": "108_1_80cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1752547861799999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/108_1/picture/cam_12/1752547861799999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.4019368489583333,
+          0.5810546875
+        ],
+        [
+          0.4263509114583333,
+          0.5322265625
+        ],
+        [
+          0.601318359375,
+          0.562744140625
+        ],
+        [
+          0.598876953125,
+          0.615234375
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_062",
+      "scene_id": "078_4_80cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1752564956133332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/078_4/picture/cam_10/1752564956133332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.4769176136363636,
+          0.6029829545454546
+        ],
+        [
+          0.6603929924242424,
+          0.528409090909091
+        ],
+        [
+          0.6142282196969696,
+          0.47159090909090917
+        ],
+        [
+          0.4698153409090909,
+          0.5017755681818182
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_063",
+      "scene_id": "108_1_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1752547847133332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/108_1/picture/cam_12/1752547847133332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.24082341269841265,
+          0.7315848214285714
+        ],
+        [
+          0.2693452380952381,
+          0.634858630952381
+        ],
+        [
+          0.5260416666666666,
+          0.6441592261904763
+        ],
+        [
+          0.5086805555555556,
+          0.7650669642857143
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_064",
+      "scene_id": "109_3_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1752547461066666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/109_3/picture/cam_12/1752547461066666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.24227729885057467,
+          0.660021551724138
+        ],
+        [
+          0.28660300925925924,
+          0.5737847222222222
+        ],
+        [
+          0.43634259259259256,
+          0.6009114583333333
+        ],
+        [
+          0.42277298850574707,
+          0.7233297413793104
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_065",
+      "scene_id": "129_3_50cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1752561804999999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/129_3/picture/cam_12/1752561804999999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3311360677083333,
+          0.631103515625
+        ],
+        [
+          0.38859953703703703,
+          0.541232638888889
+        ],
+        [
+          0.5238715277777778,
+          0.5792100694444444
+        ],
+        [
+          0.5077311197916666,
+          0.69091796875
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_066",
+      "scene_id": "119_1_30cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1752567438433332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/119_1/picture/cam_10/1752567438433332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.2790948275862068,
+          0.7502693965517249
+        ],
+        [
+          0.3141163793103448,
+          0.6519396551724139
+        ],
+        [
+          0.581716954022988,
+          0.6532866379310345
+        ],
+        [
+          0.6023706896551739,
+          0.7650862068965525
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_067",
+      "scene_id": "129_3_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1752561807533333,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/129_3/picture/cam_12/1752561807533333.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.30443075117370894,
+          0.772337147887324
+        ],
+        [
+          0.3394097222222222,
+          0.6345486111111112
+        ],
+        [
+          0.5520833333333333,
+          0.6453993055555556
+        ],
+        [
+          0.6128472222222221,
+          0.7907986111111112
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_068",
+      "scene_id": "129_4_50cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1752562116099999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/129_4/picture/cam_12/1752562116099999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.33656609195402293,
+          0.7421875000000001
+        ],
+        [
+          0.35604745370370366,
+          0.609592013888889
+        ],
+        [
+          0.5354456018518517,
+          0.5933159722222222
+        ],
+        [
+          0.5691451149425297,
+          0.7219827586206897
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_069",
+      "scene_id": "129_4_80cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1752562158166665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/129_4/picture/cam_12/1752562158166665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.4119971264367816,
+          0.625
+        ],
+        [
+          0.4312789351851852,
+          0.5531684027777778
+        ],
+        [
+          0.5882523148148148,
+          0.5564236111111112
+        ],
+        [
+          0.599676724137931,
+          0.6303879310344829
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_070",
+      "scene_id": "133_2_50cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1744959407866666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/133_2/picture/cam_10/1744959407866666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3360188802083333,
+          0.723876953125
+        ],
+        [
+          0.3173014322916667,
+          0.552978515625
+        ],
+        [
+          0.5240071614583334,
+          0.498046875
+        ],
+        [
+          0.5630696614583334,
+          0.662841796875
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_071",
+      "scene_id": "064_1_50cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1730015891166666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/064_1/picture/cam_12/1730015891166666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.422466856060606,
+          0.4556107954545455
+        ],
+        [
+          0.42838541666666663,
+          0.5230823863636365
+        ],
+        [
+          0.6414535984848485,
+          0.48224431818181823
+        ],
+        [
+          0.6236979166666666,
+          0.4272017045454546
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_072",
+      "scene_id": "130_1_50cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1752566222166666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/130_1/picture/cam_10/1752566222166666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3615785256410256,
+          0.7388822115384616
+        ],
+        [
+          0.38859953703703703,
+          0.5922309027777778
+        ],
+        [
+          0.5578703703703703,
+          0.5792100694444444
+        ],
+        [
+          0.6159855769230769,
+          0.7238581730769231
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_073",
+      "scene_id": "249_1_80cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1730445932999999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/249_1/picture/cam_11/1730445932999999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.5267650462962963,
+          0.3860677083333333
+        ],
+        [
+          0.4833622685185185,
+          0.4544270833333333
+        ],
+        [
+          0.6453993055555555,
+          0.5238715277777778
+        ],
+        [
+          0.6605902777777778,
+          0.4403211805555555
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_074",
+      "scene_id": "133_2_80cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1744959405199999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/133_2/picture/cam_10/1744959405199999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.24975585937499997,
+          0.60791015625
+        ],
+        [
+          0.2517361111111111,
+          0.5215657552083333
+        ],
+        [
+          0.3700086805555556,
+          0.4727376302083333
+        ],
+        [
+          0.3949652777777778,
+          0.547607421875
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_075",
+      "scene_id": "249_1_30cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1730445935766666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/249_1/picture/cam_11/1730445935766666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.4580439814814815,
+          0.4424913194444445
+        ],
+        [
+          0.36255787037037035,
+          0.668185763888889
+        ],
+        [
+          0.6092303240740741,
+          0.7669270833333334
+        ],
+        [
+          0.6656539351851851,
+          0.4967447916666667
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_076",
+      "scene_id": "130_1_30cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1752566382499999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/130_1/picture/cam_10/1752566382499999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.32848419540229884,
+          0.755657327586207
+        ],
+        [
+          0.3828125,
+          0.6019965277777778
+        ],
+        [
+          0.5824652777777778,
+          0.6595052083333333
+        ],
+        [
+          0.5520833333333334,
+          0.8472521551724139
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_077",
+      "scene_id": "384_3_50cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1743144013866665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/384_3/picture/cam_12/1743144013866665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.4076334635416667,
+          0.75927734375
+        ],
+        [
+          0.4165852864583333,
+          0.58837890625
+        ],
+        [
+          0.6371256510416666,
+          0.58349609375
+        ],
+        [
+          0.6607259114583334,
+          0.750732421875
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_078",
+      "scene_id": "331_1_30cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1747206574099999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/331_1/picture/cam_10/1747206574099999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3607568027210884,
+          0.731186224489796
+        ],
+        [
+          0.6147959183673469,
+          0.727997448979592
+        ],
+        [
+          0.5627125850340136,
+          0.5398596938775511
+        ],
+        [
+          0.38839285714285704,
+          0.5526147959183675
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_079",
+      "scene_id": "384_3_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1743144018099998,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/384_3/picture/cam_12/1743144018099998.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.42367788461538464,
+          0.8665865384615383
+        ],
+        [
+          0.4256810897435897,
+          0.6938100961538461
+        ],
+        [
+          0.6350160256410257,
+          0.6893028846153846
+        ],
+        [
+          0.6690705128205128,
+          0.8515624999999998
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_080",
+      "scene_id": "305_1_30cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1752563630599999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/305_1/picture/cam_10/1752563630599999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3416241496598639,
+          0.771045918367347
+        ],
+        [
+          0.6605017006802721,
+          0.7566964285714286
+        ],
+        [
+          0.6169217687074829,
+          0.5797193877551021
+        ],
+        [
+          0.3756377551020408,
+          0.5892857142857144
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_081",
+      "scene_id": "249_1_50cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1730445934766666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/249_1/picture/cam_11/1730445934766666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.4696180555555555,
+          0.4131944444444445
+        ],
+        [
+          0.39872685185185186,
+          0.5564236111111112
+        ],
+        [
+          0.6381655092592592,
+          0.6573350694444444
+        ],
+        [
+          0.6728877314814814,
+          0.4793836805555555
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_082",
+      "scene_id": "384_3_80cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1743144009466665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/384_3/picture/cam_12/1743144009466665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.32563777634992025,
+          0.6674650955772115
+        ],
+        [
+          0.36061656671664166,
+          0.5345178973013494
+        ],
+        [
+          0.5166099985721431,
+          0.5335365241486401
+        ],
+        [
+          0.5384182908545737,
+          0.6786450524737632
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_083",
+      "scene_id": "394_1_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1747189322199999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/394_1/picture/cam_12/1747189322199999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3607568027210884,
+          0.6594387755102041
+        ],
+        [
+          0.6817602040816326,
+          0.772640306122449
+        ],
+        [
+          0.6700680272108843,
+          0.651466836734694
+        ],
+        [
+          0.4139030612244897,
+          0.571747448979592
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_084",
+      "scene_id": "400_1_30cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1739936554066665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/400_1/picture/cam_11/1739936554066665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.498937074829932,
+          0.5510204081632655
+        ],
+        [
+          0.6892006802721088,
+          0.7551020408163266
+        ],
+        [
+          0.7444727891156462,
+          0.6482780612244899
+        ],
+        [
+          0.5722789115646258,
+          0.5079719387755103
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_085",
+      "scene_id": "472_2_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1747123511633331,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/472_2/picture/cam_12/1747123511633331.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.4320475260416667,
+          0.6982421875
+        ],
+        [
+          0.35532407407407407,
+          0.49240451388888895
+        ],
+        [
+          0.5209780092592592,
+          0.4229600694444445
+        ],
+        [
+          0.6314290364583334,
+          0.59814453125
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_086",
+      "scene_id": "425_1_80cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1740560567266665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/425_1/picture/cam_12/1740560567266665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.42125496031746035,
+          0.5868719883786848
+        ],
+        [
+          0.7135593820861678,
+          0.6474587230725624
+        ],
+        [
+          0.6986784297052154,
+          0.5613617842970522
+        ],
+        [
+          0.4605831916099773,
+          0.5103413761337869
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_087",
+      "scene_id": "400_1_50cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1739936549966665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/400_1/picture/cam_11/1739936549966665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.5595238095238095,
+          0.5000000000000001
+        ],
+        [
+          0.7540391156462586,
+          0.6419005102040817
+        ],
+        [
+          0.7678571428571428,
+          0.5558035714285715
+        ],
+        [
+          0.6009778911564626,
+          0.44738520408163274
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_088",
+      "scene_id": "425_1_50cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1740560568166665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/425_1/picture/cam_12/1740560568166665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3837425595238095,
+          0.6408375850340138
+        ],
+        [
+          0.7079347363945578,
+          0.6775085034013607
+        ],
+        [
+          0.6898650085034014,
+          0.5961947278911566
+        ],
+        [
+          0.41563031462585026,
+          0.5563350340136056
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_089",
+      "scene_id": "400_1_80cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1739936546733332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/400_1/picture/cam_11/1739936546733332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.6137329931972789,
+          0.4904336734693878
+        ],
+        [
+          0.814625850340136,
+          0.6387117346938777
+        ],
+        [
+          0.8231292517006802,
+          0.5653698979591837
+        ],
+        [
+          0.6456207482993197,
+          0.4521683673469389
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_090",
+      "scene_id": "472_2_50cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1747123508033332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/472_2/picture/cam_12/1747123508033332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3868272569444445,
+          0.572021484375
+        ],
+        [
+          0.3803168402777778,
+          0.4751790364583333
+        ],
+        [
+          0.5192057291666666,
+          0.4483235677083333
+        ],
+        [
+          0.5523003472222222,
+          0.535400390625
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_091",
+      "scene_id": "425_1_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1740560569899999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/425_1/picture/cam_12/1740560569899999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3230229591836736,
+          0.688735650510204
+        ],
+        [
+          0.693983843537415,
+          0.7094626913265306
+        ],
+        [
+          0.6567814625850341,
+          0.5866948341836735
+        ],
+        [
+          0.3687287414965988,
+          0.5755341198979591
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_092",
+      "scene_id": "497_3_50cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1740561251533332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/497_3/picture/cam_12/1740561251533332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.4254694835680751,
+          0.5709727112676057
+        ],
+        [
+          0.4592136150234742,
+          0.4730413732394367
+        ],
+        [
+          0.6000586854460095,
+          0.5170554577464789
+        ],
+        [
+          0.5773180751173709,
+          0.6259903169014085
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_093",
+      "scene_id": "133_2_30cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1744959417199999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/133_2/picture/cam_10/1744959417199999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3385416666666667,
+          0.8170072115384617
+        ],
+        [
+          0.32752403846153844,
+          0.6081730769230769
+        ],
+        [
+          0.6109775641025641,
+          0.5676081730769231
+        ],
+        [
+          0.6290064102564102,
+          0.7764423076923077
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_094",
+      "scene_id": "497_3_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1740561246933331,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/497_3/picture/cam_12/1740561246933331.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.29747596153846156,
+          0.6337139423076923
+        ],
+        [
+          0.3645833333333333,
+          0.5150240384615385
+        ],
+        [
+          0.5518830128205128,
+          0.578125
+        ],
+        [
+          0.5098157051282051,
+          0.7313701923076923
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_095",
+      "scene_id": "497_3_80cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1740561257499999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/497_3/picture/cam_12/1740561257499999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.43941570881226055,
+          0.45599856321839083
+        ],
+        [
+          0.4693486590038314,
+          0.4021192528735632
+        ],
+        [
+          0.5597461685823755,
+          0.42726293103448276
+        ],
+        [
+          0.5465756704980843,
+          0.49910201149425293
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_096",
+      "scene_id": "515_1_30cm",
+      "camera_id": "cam_9",
+      "camera_name": "CAM_FISHEYE_FRONT",
+      "timestamp": 1730013170199999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/515_1/picture/cam_9/1730013170199999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3373724489795918,
+          0.7933673469387756
+        ],
+        [
+          0.5607638888888888,
+          0.9144965277777779
+        ],
+        [
+          0.6200810185185185,
+          0.6703559027777778
+        ],
+        [
+          0.4305555555555555,
+          0.6139322916666666
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_097",
+      "scene_id": "472_2_80cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1747123505933332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/472_2/picture/cam_12/1747123505933332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.40242165242165245,
+          0.48731303418803423
+        ],
+        [
+          0.4050925925925926,
+          0.4272168803418803
+        ],
+        [
+          0.5239494301994302,
+          0.4272168803418803
+        ],
+        [
+          0.531517094017094,
+          0.48731303418803423
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_098",
+      "scene_id": "515_1_50cm",
+      "camera_id": "cam_9",
+      "camera_name": "CAM_FISHEYE_FRONT",
+      "timestamp": 1730013169599998,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/515_1/picture/cam_9/1730013169599998.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.380642361111111,
+          0.7289496527777778
+        ],
+        [
+          0.6699942129629629,
+          0.8059895833333334
+        ],
+        [
+          0.6707175925925924,
+          0.6356336805555556
+        ],
+        [
+          0.4500868055555555,
+          0.5900607638888888
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_099",
+      "scene_id": "515_1_80cm",
+      "camera_id": "cam_9",
+      "camera_name": "CAM_FISHEYE_FRONT",
+      "timestamp": 1730013169066666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/515_1/picture/cam_9/1730013169066666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.4493634259259259,
+          0.6519097222222222
+        ],
+        [
+          0.6837384259259258,
+          0.6898871527777778
+        ],
+        [
+          0.6909722222222221,
+          0.566189236111111
+        ],
+        [
+          0.4920428240740741,
+          0.5434027777777778
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_100",
+      "scene_id": "515_3_80cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1730013522733333,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/515_3/picture/cam_10/1730013522733333.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.46598639455782304,
+          0.533482142857143
+        ],
+        [
+          0.695578231292517,
+          0.5924744897959184
+        ],
+        [
+          0.6828231292517006,
+          0.4426020408163266
+        ],
+        [
+          0.49787414965986393,
+          0.4123086734693878
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_101",
+      "scene_id": "515_3_50cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1730013523633332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/515_3/picture/cam_10/1730013523633332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.43303571428571425,
+          0.5494260204081634
+        ],
+        [
+          0.7072704081632654,
+          0.6450892857142858
+        ],
+        [
+          0.7104591836734694,
+          0.4665178571428572
+        ],
+        [
+          0.49043367346938765,
+          0.40911989795918374
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_102",
+      "scene_id": "515_2_30cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1730013355066666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/515_2/picture/cam_11/1730013355066666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.6287615740740741,
+          0.6139322916666666
+        ],
+        [
+          0.7018229166666665,
+          0.4826388888888888
+        ],
+        [
+          0.6193576388888888,
+          0.4283854166666666
+        ],
+        [
+          0.5238715277777778,
+          0.4869791666666666
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_103",
+      "scene_id": "394_1_50cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1747189309233332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/394_1/picture/cam_12/1747189309233332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3756377551020408,
+          0.6100127551020409
+        ],
+        [
+          0.6679421768707482,
+          0.649872448979592
+        ],
+        [
+          0.6371173469387755,
+          0.49521683673469397
+        ],
+        [
+          0.41071428571428564,
+          0.4649234693877552
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_104",
+      "scene_id": "520_1_50cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1730274245333333,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/520_1/picture/cam_11/1730274245333333.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.48405612244897955,
+          0.4808673469387756
+        ],
+        [
+          0.7062074829931972,
+          0.651466836734694
+        ],
+        [
+          0.7285289115646258,
+          0.5653698979591837
+        ],
+        [
+          0.5106292517006802,
+          0.41709183673469397
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_105",
+      "scene_id": "515_3_30cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1730013526599999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/515_3/picture/cam_10/1730013526599999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.40221088435374147,
+          0.614795918367347
+        ],
+        [
+          0.6934523809523809,
+          0.767857142857143
+        ],
+        [
+          0.732780612244898,
+          0.5047831632653061
+        ],
+        [
+          0.49787414965986393,
+          0.42506377551020413
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_106",
+      "scene_id": "515_2_80cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1730013352099999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/515_2/picture/cam_11/1730013352099999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.4768518518518519,
+          0.4717881944444445
+        ],
+        [
+          0.6367187499999999,
+          0.5748697916666666
+        ],
+        [
+          0.673611111111111,
+          0.458767361111111
+        ],
+        [
+          0.5462962962962962,
+          0.4077690972222222
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_107",
+      "scene_id": "520_1_30cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1730274247033332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/520_1/picture/cam_11/1730274247033332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.4542942176870748,
+          0.5430484693877552
+        ],
+        [
+          0.7030187074829932,
+          0.7359693877551021
+        ],
+        [
+          0.733843537414966,
+          0.5972576530612246
+        ],
+        [
+          0.5095663265306122,
+          0.45376275510204095
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_108",
+      "scene_id": "515_2_50cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1730013353199999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/515_2/picture/cam_11/1730013353199999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.4913194444444445,
+          0.4728732638888888
+        ],
+        [
+          0.6222511574074073,
+          0.5987413194444444
+        ],
+        [
+          0.6699942129629629,
+          0.4609375
+        ],
+        [
+          0.5737847222222221,
+          0.4153645833333333
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_109",
+      "scene_id": "520_2_30cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1730273908666666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/520_2/picture/cam_10/1730273908666666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3307291666666667,
+          0.6714409722222222
+        ],
+        [
+          0.6692708333333333,
+          0.6790364583333334
+        ],
+        [
+          0.657312925170068,
+          0.5478316326530612
+        ],
+        [
+          0.35650510204081626,
+          0.5526147959183675
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_110",
+      "scene_id": "520_2_80cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1730273904999999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/520_2/picture/cam_10/1730273904999999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3416241496598639,
+          0.5669642857142858
+        ],
+        [
+          0.5935374149659863,
+          0.5143494897959184
+        ],
+        [
+          0.5669642857142857,
+          0.45057397959183676
+        ],
+        [
+          0.34056122448979587,
+          0.49202806122448994
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_111",
+      "scene_id": "520_2_50cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1730273906333333,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/520_2/picture/cam_10/1730273906333333.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3416241496598639,
+          0.6275510204081634
+        ],
+        [
+          0.6488095238095238,
+          0.5876913265306123
+        ],
+        [
+          0.6147959183673469,
+          0.5047831632653061
+        ],
+        [
+          0.3533163265306122,
+          0.533482142857143
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_112",
+      "scene_id": "522_2_30cm",
+      "camera_id": "cam_9",
+      "camera_name": "CAM_FISHEYE_FRONT",
+      "timestamp": 1730101322366666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/522_2/picture/cam_9/1730101322366666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3546449829931972,
+          0.8615717120181406
+        ],
+        [
+          0.696906887755102,
+          0.8934594671201816
+        ],
+        [
+          0.6501381802721088,
+          0.7037273242630386
+        ],
+        [
+          0.40668402777777773,
+          0.6812065972222222
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_113",
+      "scene_id": "520_1_80cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1730274244199999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/520_1/picture/cam_11/1730274244199999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.5478316326530612,
+          0.4681122448979592
+        ],
+        [
+          0.7625425170068028,
+          0.6307397959183675
+        ],
+        [
+          0.7816751700680272,
+          0.5653698979591837
+        ],
+        [
+          0.5839710884353742,
+          0.4218750000000001
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_114",
+      "scene_id": "522_2_50cm",
+      "camera_id": "cam_9",
+      "camera_name": "CAM_FISHEYE_FRONT",
+      "timestamp": 1730101320099999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/522_2/picture/cam_9/1730101320099999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.40786505574452,
+          0.7679457199546487
+        ],
+        [
+          0.6906031509826153,
+          0.7711344954648527
+        ],
+        [
+          0.64489736866969,
+          0.626045209750567
+        ],
+        [
+          0.4333752598261526,
+          0.621262046485261
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_115",
+      "scene_id": "522_2_80cm",
+      "camera_id": "cam_9",
+      "camera_name": "CAM_FISHEYE_FRONT",
+      "timestamp": 1730101318699999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/522_2/picture/cam_9/1730101318699999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.43439389644746773,
+          0.6551206420068028
+        ],
+        [
+          0.6894959372637943,
+          0.6551206420068028
+        ],
+        [
+          0.6554823318216175,
+          0.548296662414966
+        ],
+        [
+          0.439708522297808,
+          0.5514854379251701
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_116",
+      "scene_id": "538_1_30cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1754636371499999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/538_1/picture/cam_11/1754636371499999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.5361689814814814,
+          0.880859375
+        ],
+        [
+          0.6996527777777778,
+          0.7126736111111112
+        ],
+        [
+          0.5600405092592592,
+          0.5596788194444444
+        ],
+        [
+          0.4045138888888889,
+          0.6345486111111112
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_117",
+      "scene_id": "551_1_50cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1739590118733331,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/551_1/picture/cam_12/1739590118733331.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.2074854651162791,
+          0.6031976744186046
+        ],
+        [
+          0.22202034883720934,
+          0.5583817829457364
+        ],
+        [
+          0.4727470930232558,
+          0.5686773255813954
+        ],
+        [
+          0.4686796171171171,
+          0.6323902027027027
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_118",
+      "scene_id": "538_1_80cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1754636367333332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/538_1/picture/cam_11/1754636367333332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.5629340277777778,
+          0.5987413194444444
+        ],
+        [
+          0.6374421296296295,
+          0.5553385416666667
+        ],
+        [
+          0.5752314814814814,
+          0.490234375
+        ],
+        [
+          0.5086805555555556,
+          0.5173611111111112
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_119",
+      "scene_id": "538_1_50cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1754636369166665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/538_1/picture/cam_11/1754636369166665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.5441261574074073,
+          0.7159288194444444
+        ],
+        [
+          0.6504629629629629,
+          0.6226128472222222
+        ],
+        [
+          0.5607638888888888,
+          0.521701388888889
+        ],
+        [
+          0.4681712962962962,
+          0.5813802083333333
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_120",
+      "scene_id": "551_1_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1739590144066665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/551_1/picture/cam_12/1739590144066665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.2764756944444444,
+          0.7332899305555556
+        ],
+        [
+          0.28153935185185186,
+          0.63671875
+        ],
+        [
+          0.6244212962962962,
+          0.6182725694444444
+        ],
+        [
+          0.6323784722222221,
+          0.734375
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_121",
+      "scene_id": "573_1_30cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1741416151566666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/573_1/picture/cam_10/1741416151566666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.4182830459770115,
+          0.7327586206896552
+        ],
+        [
+          0.43983477011494254,
+          0.6223060344827587
+        ],
+        [
+          0.6302083333333334,
+          0.6142241379310345
+        ],
+        [
+          0.6400862068965517,
+          0.7273706896551724
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_122",
+      "scene_id": "581_1_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1741404030799999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/581_1/picture/cam_12/1741404030799999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3307271289775692,
+          0.6625464593114241
+        ],
+        [
+          0.3549348754564424,
+          0.5569126564945226
+        ],
+        [
+          0.5860088191184142,
+          0.5910235719874805
+        ],
+        [
+          0.5515311195878978,
+          0.717564064945227
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_123",
+      "scene_id": "573_1_50cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1741416142366666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/573_1/picture/cam_10/1741416142366666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.37374736286919835,
+          0.557753164556962
+        ],
+        [
+          0.3842958860759494,
+          0.4647943037974683
+        ],
+        [
+          0.533293776371308,
+          0.4410601265822784
+        ],
+        [
+          0.5557093881856535,
+          0.5290743670886074
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_124",
+      "scene_id": "573_1_80cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1741416140066666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/573_1/picture/cam_10/1741416140066666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.5253182870370369,
+          0.47612847222222215
+        ],
+        [
+          0.5197151600753295,
+          0.40167799552730693
+        ],
+        [
+          0.6388888888888888,
+          0.3824777836629001
+        ],
+        [
+          0.6459510357815442,
+          0.4533199446798493
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_125",
+      "scene_id": "581_1_50cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1741404017499999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/581_1/picture/cam_12/1741404017499999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3594382957175926,
+          0.5840386284722222
+        ],
+        [
+          0.3659487123842593,
+          0.4961480034722222
+        ],
+        [
+          0.5571922019675927,
+          0.5266655815972222
+        ],
+        [
+          0.5278953269675927,
+          0.6206597222222222
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_126",
+      "scene_id": "608_1_30cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1740385735899999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/608_1/picture/cam_11/1740385735899999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.421875,
+          0.511935763888889
+        ],
+        [
+          0.3574942129629629,
+          0.6106770833333333
+        ],
+        [
+          0.5383391203703703,
+          0.8070746527777777
+        ],
+        [
+          0.6092303240740741,
+          0.6312934027777778
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_127",
+      "scene_id": "551_1_80cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1739590117833332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/551_1/picture/cam_12/1739590117833332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.2429708672086721,
+          0.5544969512195121
+        ],
+        [
+          0.24508807588075882,
+          0.5348069105691058
+        ],
+        [
+          0.41087962962962965,
+          0.5130208333333333
+        ],
+        [
+          0.41232638888888895,
+          0.5444878472222222
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_128",
+      "scene_id": "611_1_50cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1740385361399999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/611_1/picture/cam_10/1740385361399999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3321759259259259,
+          0.48046875
+        ],
+        [
+          0.3213252314814815,
+          0.5965711805555556
+        ],
+        [
+          0.6417824074074073,
+          0.550998263888889
+        ],
+        [
+          0.5983796296296295,
+          0.45876736111111116
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_129",
+      "scene_id": "611_1_30cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1740385364366662,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/611_1/picture/cam_10/1740385364366662.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.35677083333333326,
+          0.55859375
+        ],
+        [
+          0.33434606481481477,
+          0.705078125
+        ],
+        [
+          0.6699942129629629,
+          0.712673611111111
+        ],
+        [
+          0.6367187499999999,
+          0.556423611111111
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_130",
+      "scene_id": "611_1_80cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1740385359999998,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/611_1/picture/cam_10/1740385359999998.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.34809027777777773,
+          0.43381076388888895
+        ],
+        [
+          0.36111111111111105,
+          0.5271267361111112
+        ],
+        [
+          0.5730613425925924,
+          0.4869791666666667
+        ],
+        [
+          0.5376157407407407,
+          0.3980034722222222
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_131",
+      "scene_id": "608_1_80cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1740385733933332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/608_1/picture/cam_11/1740385733933332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.4891493055555555,
+          0.41427951388888895
+        ],
+        [
+          0.46600115740740744,
+          0.4815538194444445
+        ],
+        [
+          0.6251446759259258,
+          0.5379774305555556
+        ],
+        [
+          0.6280381944444444,
+          0.4565972222222222
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_132",
+      "scene_id": "636_2_30cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1755668225166665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/636_2/picture/cam_11/1755668225166665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.5325520833333333,
+          0.5162760416666667
+        ],
+        [
+          0.6692708333333333,
+          0.7690972222222222
+        ],
+        [
+          0.8038194444444444,
+          0.59765625
+        ],
+        [
+          0.6569733796296295,
+          0.4522569444444445
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_133",
+      "scene_id": "608_1_50cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1740385734566665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/608_1/picture/cam_11/1740385734566665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.4884259259259259,
+          0.41427951388888895
+        ],
+        [
+          0.4283854166666667,
+          0.5043402777777778
+        ],
+        [
+          0.595486111111111,
+          0.5965711805555556
+        ],
+        [
+          0.6359953703703703,
+          0.48046875
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_134",
+      "scene_id": "674_1_80cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1737189332133332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/674_1/picture/cam_12/1737189332133332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.22569444444444445,
+          0.5978807471264368
+        ],
+        [
+          0.2376676245210728,
+          0.570941091954023
+        ],
+        [
+          0.4675526819923371,
+          0.6050646551724138
+        ],
+        [
+          0.45737547892720304,
+          0.6553520114942529
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_135",
+      "scene_id": "636_2_50cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1755668224266664,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/636_2/picture/cam_11/1755668224266664.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.49638310185185186,
+          0.4793836805555555
+        ],
+        [
+          0.6012731481481481,
+          0.42947048611111116
+        ],
+        [
+          0.7090567129629629,
+          0.4967447916666667
+        ],
+        [
+          0.5622106481481481,
+          0.5889756944444444
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_136",
+      "scene_id": "636_2_80cm",
+      "camera_id": "cam_11",
+      "camera_name": "CAM_FISHEYE_BACK",
+      "timestamp": 1755668222866666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/636_2/picture/cam_11/1755668222866666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.4775752314814815,
+          0.44140625
+        ],
+        [
+          0.5636574074074073,
+          0.4012586805555555
+        ],
+        [
+          0.6446759259259258,
+          0.4403211805555555
+        ],
+        [
+          0.5231481481481481,
+          0.509765625
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_137",
+      "scene_id": "674_1_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1737189334999999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/674_1/picture/cam_12/1737189334999999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.23017939814814817,
+          0.6942274305555556
+        ],
+        [
+          0.2960069444444444,
+          0.5661892361111112
+        ],
+        [
+          0.5036168981481481,
+          0.6519097222222222
+        ],
+        [
+          0.4240451388888889,
+          0.810329861111111
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_138",
+      "scene_id": "674_1_50cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1737189334599998,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/674_1/picture/cam_12/1737189334599998.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.2293644514767933,
+          0.5844541139240506
+        ],
+        [
+          0.25903217299578063,
+          0.5399525316455696
+        ],
+        [
+          0.400777953586498,
+          0.6190664556962024
+        ],
+        [
+          0.36979166666666674,
+          0.6774129746835442
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_139",
+      "scene_id": "688_1_80cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1737520262233333,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/688_1/picture/cam_10/1737520262233333.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3849826388888889,
+          0.580295138888889
+        ],
+        [
+          0.39943484042553196,
+          0.4753989361702128
+        ],
+        [
+          0.6246170343137255,
+          0.473288143382353
+        ],
+        [
+          0.6533564814814814,
+          0.5748697916666667
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_140",
+      "scene_id": "690_1_80cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1735713760733333,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/690_1/picture/cam_12/1735713760733333.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.23732311320754718,
+          0.6212411556603774
+        ],
+        [
+          0.23781446540880502,
+          0.5534345518867925
+        ],
+        [
+          0.3454205974842767,
+          0.5136350235849056
+        ],
+        [
+          0.372936320754717,
+          0.5696491745283019
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_141",
+      "scene_id": "783_1_80cm",
+      "camera_id": "cam_9",
+      "camera_name": "CAM_FISHEYE_FRONT",
+      "timestamp": 1771482048599999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/783_1/picture/cam_9/1771482048599999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.39872685185185186,
+          0.6909722222222222
+        ],
+        [
+          0.6041666666666666,
+          0.5770399305555556
+        ],
+        [
+          0.5591104497354498,
+          0.5086141227324265
+        ],
+        [
+          0.3567708333333333,
+          0.5813802083333334
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_142",
+      "scene_id": "783_1_50cm",
+      "camera_id": "cam_9",
+      "camera_name": "CAM_FISHEYE_FRONT",
+      "timestamp": 1771482048866665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/783_1/picture/cam_9/1771482048866665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.44285300925925924,
+          0.7300347222222222
+        ],
+        [
+          0.6475694444444444,
+          0.580295138888889
+        ],
+        [
+          0.6052000661375662,
+          0.516076743197279
+        ],
+        [
+          0.38715277777777773,
+          0.6204427083333333
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_143",
+      "scene_id": "690_1_50cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1735713760966666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/690_1/picture/cam_12/1735713760966666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.2256944444444444,
+          0.6804956896551724
+        ],
+        [
+          0.24245689655172414,
+          0.5772270114942529
+        ],
+        [
+          0.3891283524904214,
+          0.528735632183908
+        ],
+        [
+          0.4268438697318008,
+          0.6158405172413792
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_144",
+      "scene_id": "690_1_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1735713761333333,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/690_1/picture/cam_12/1735713761333333.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.33556547619047616,
+          0.7957589285714285
+        ],
+        [
+          0.3258928571428571,
+          0.6294642857142857
+        ],
+        [
+          0.5513392857142857,
+          0.5569196428571428
+        ],
+        [
+          0.5930059523809523,
+          0.7042410714285714
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_145",
+      "scene_id": "810_1_80cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1757468441266665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/810_1/picture/cam_12/1757468441266665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.5976562499999999,
+          0.5857204861111112
+        ],
+        [
+          0.6167805989583334,
+          0.450439453125
+        ],
+        [
+          0.8110532407407407,
+          0.4468315972222222
+        ],
+        [
+          0.8559027777777778,
+          0.5716145833333333
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_146",
+      "scene_id": "810_1_50cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1757468440366665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/810_1/picture/cam_12/1757468440366665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.40234375,
+          0.5564236111111112
+        ],
+        [
+          0.445068359375,
+          0.4345703125
+        ],
+        [
+          0.6411946614583334,
+          0.44189453125
+        ],
+        [
+          0.6446759259259258,
+          0.5759548611111112
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_147",
+      "scene_id": "804_1_50cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1757491480766665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/804_1/picture/cam_12/1757491480766665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.24103009259259256,
+          0.548828125
+        ],
+        [
+          0.3300057870370371,
+          0.41861979166666663
+        ],
+        [
+          0.4905960648148148,
+          0.4609375
+        ],
+        [
+          0.4435763888888889,
+          0.5944010416666667
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_148",
+      "scene_id": "818_1_80cm",
+      "camera_id": "cam_10",
+      "camera_name": "CAM_FISHEYE_LEFT",
+      "timestamp": 1757483816266665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/818_1/picture/cam_10/1757483816266665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.32489224137931033,
+          0.5845905172413792
+        ],
+        [
+          0.3850574712643678,
+          0.4283405172413793
+        ],
+        [
+          0.5251436781609198,
+          0.4256465517241379
+        ],
+        [
+          0.561063218390805,
+          0.5872844827586208
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_149",
+      "scene_id": "813_1_80cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1757471097233332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/813_1/picture/cam_12/1757471097233332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.37338362068965514,
+          0.5509159482758621
+        ],
+        [
+          0.39655671296296297,
+          0.4251302083333333
+        ],
+        [
+          0.5585937499999999,
+          0.4186197916666667
+        ],
+        [
+          0.5673491379310345,
+          0.5563038793103449
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_150",
+      "scene_id": "783_1_30cm",
+      "camera_id": "cam_9",
+      "camera_name": "CAM_FISHEYE_FRONT",
+      "timestamp": 1771482049099999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/783_1/picture/cam_9/1771482049099999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.47540509259259256,
+          0.83203125
+        ],
+        [
+          0.6924189814814814,
+          0.648654513888889
+        ],
+        [
+          0.6063368055555555,
+          0.5542534722222222
+        ],
+        [
+          0.40773219009826145,
+          0.6649305555555557
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_151",
+      "scene_id": "804_1_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1757491481933332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/804_1/picture/cam_12/1757491481933332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3119212962962964,
+          0.6529947916666667
+        ],
+        [
+          0.3538773148148148,
+          0.4555121527777778
+        ],
+        [
+          0.6005497685185185,
+          0.46961805555555564
+        ],
+        [
+          0.6417824074074072,
+          0.658420138888889
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_152",
+      "scene_id": "813_1_50cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1757471098366666,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/813_1/picture/cam_12/1757471098366666.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.22583912037037035,
+          0.5130208333333333
+        ],
+        [
+          0.3336226851851852,
+          0.41427951388888895
+        ],
+        [
+          0.4493634259259259,
+          0.5651041666666667
+        ],
+        [
+          0.30902777777777773,
+          0.6746961805555556
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_153",
+      "scene_id": "819_1_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1757468834933332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/819_1/picture/cam_12/1757468834933332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3554238505747127,
+          0.46875
+        ],
+        [
+          0.4901221264367816,
+          0.40005387931034486
+        ],
+        [
+          0.5862068965517241,
+          0.5185883620689655
+        ],
+        [
+          0.43534482758620696,
+          0.6883081896551724
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_154",
+      "scene_id": "813_1_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1757471099133332,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/813_1/picture/cam_12/1757471099133332.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.31626157407407407,
+          0.59765625
+        ],
+        [
+          0.4826388888888888,
+          0.4707031250000001
+        ],
+        [
+          0.6763599537037036,
+          0.6146000267094018
+        ],
+        [
+          0.5217013888888888,
+          0.8569878472222225
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_155",
+      "scene_id": "828_1_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1757489332399999,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/828_1/picture/cam_12/1757489332399999.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.35542385057471265,
+          0.4337284482758622
+        ],
+        [
+          0.6041666666666672,
+          0.638469827586207
+        ],
+        [
+          0.45515046296296297,
+          0.7842881944444444
+        ],
+        [
+          0.22072557471264365,
+          0.6465517241379313
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_156",
+      "scene_id": "831_1_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1757470651766665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/831_1/picture/cam_12/1757470651766665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.33630952380952384,
+          0.6478794642857144
+        ],
+        [
+          0.3772321428571429,
+          0.38746279761904767
+        ],
+        [
+          0.5756448412698414,
+          0.3800223214285715
+        ],
+        [
+          0.6264880952380953,
+          0.6385788690476192
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_157",
+      "scene_id": "830_1_30cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1757489135766665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/830_1/picture/cam_12/1757489135766665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.3099772135416667,
+          0.7666015625
+        ],
+        [
+          0.325439453125,
+          0.53466796875
+        ],
+        [
+          0.7379918981481481,
+          0.548828125
+        ],
+        [
+          0.7445475260416666,
+          0.76904296875
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_158",
+      "scene_id": "830_1_80cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1757489132766665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/830_1/picture/cam_12/1757489132766665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.2952835648148148,
+          0.4772135416666667
+        ],
+        [
+          0.36451740506329117,
+          0.40941455696202533
+        ],
+        [
+          0.500988924050633,
+          0.48655063291139244
+        ],
+        [
+          0.42115162037037035,
+          0.570529513888889
+        ]
+      ]
+    },
+    {
+      "id": "undrivable_159",
+      "scene_id": "830_1_50cm",
+      "camera_id": "cam_12",
+      "camera_name": "CAM_FISHEYE_RIGHT",
+      "timestamp": 1757489133866665,
+      "image_path": "obs://yw-2030-gy/external/personal/x30080119/wenti_rosbag_decoded/830_1/picture/cam_12/1757489133866665.jpg",
+      "image_width": 1920,
+      "image_height": 1280,
+      "category": "负障碍物",
+      "obstacle_category": "",
+      "undrivable": [
+        [
+          0.2904459635416667,
+          0.562744140625
+        ],
+        [
+          0.3270670572916667,
+          0.440673828125
+        ],
+        [
+          0.552490234375,
+          0.516357421875
+        ],
+        [
+          0.4927662037037038,
+          0.6280381944444444
+        ]
+      ]
+    }
+  ]
+}
