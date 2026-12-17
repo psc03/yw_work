@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鱼眼相机 · ROI 批量标注</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f2f5f7;color:#182b3f;font:14px/1.55 "Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1920px;margin:auto;padding:18px 2.5vw}
+header,.row,footer,.between{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer,.between{justify-content:space-between}
+h1,h2,p{margin:0}
+h1{font-size:23px;font-weight:650;letter-spacing:.03em}
+h2,summary{font-size:15px;font-weight:600}
+p,.small{color:#526678;font-size:13px}
+button,select,input,textarea{font:inherit;border:1px solid #c9d3dc;border-radius:7px;color:inherit;background:#fff;padding:6px 11px;min-width:0}
+button,select,summary{cursor:pointer}
+button:enabled:hover{background:#edf3f6}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:2px solid #108879;outline-offset:2px}
+.primary{background:#08695d;border-color:#08695d;color:white}
+.primary:enabled:hover{background:#06594f}
+.light{background:#e6f5f1;color:#076355;border-color:#c2e1d9}
+.text{padding:3px 5px;border:0;font-size:13px;color:#08695d}
+.danger{color:#ab3928}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 334px;gap:15px;margin:12px 0}
+.panel,aside{background:white;border:1px solid #d8e1e7;border-radius:12px;min-width:0}
+.panel{display:flex;flex-direction:column;overflow:hidden}
+nav,footer{padding:10px 12px}
+nav select{min-width:115px;flex:1;width:0;text-overflow:ellipsis}
+#stage{position:relative;min-height:420px;flex:1;background:#122033;color:#fff}
+canvas{display:block;width:100%;height:100%;position:absolute;touch-action:none;cursor:crosshair}
+#empty{position:absolute;top:50%;left:0;transform:translateY(-50%);width:100%;text-align:center;padding:0 8%;color:#d4e2ec;pointer-events:none}
+#empty strong{display:block;font-size:17px;margin-bottom:8px;color:#fff}
+#empty button{margin-top:18px;pointer-events:auto}
+aside{padding:15px;display:flex;flex-direction:column;gap:12px}
+section+section,details{border-top:1px solid #e2e7ed;padding-top:12px}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) 87px;gap:8px;margin:9px 0 5px}
+label{font-size:13px;color:#445c72;min-width:0}
+input{display:block;width:100%;margin-top:3px;font-size:14px;color:#142a3f}
+.actions{display:flex;gap:7px;margin:10px 0 0}
+.actions button{flex:1}
+#entries{margin-top:8px;overflow:auto;min-height:132px;height:clamp(132px,calc(100vh - 576px),400px)}
+#entries p{padding:10px 5px;line-height:1.9}
+#entries button{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;width:100%;padding:7px 8px;border-color:transparent}
+#entries button[aria-current=true]{background:#e7f5f1;color:#08695d;border-color:#abd8ce}
+#entries button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#entries button b{margin-right:auto;flex:none;font-weight:inherit;white-space:nowrap}
+#entries small{flex:none;color:#577086;font-size:12px}
+#entries .pending,#status.error,#warning.error{color:#aa431a}
+#status{color:#08695d;margin-top:9px;font-size:13px;overflow-wrap:anywhere}
+#warning{overflow-wrap:anywhere;color:#076355;min-height:21px;margin-top:6px}
+.mono,textarea{font:13px/1.5 Consolas,monospace}
+textarea{resize:vertical;display:block;margin:9px 0;width:100%;height:127px;background:#f6f8fa}
+#download{width:100%;margin-bottom:6px}
+#fileState{margin-top:3px;overflow-wrap:anywhere}
+#controls{margin-top:7px;line-height:1.9}
+@media(max-width:1030px){main{padding:12px}.layout{grid-template-columns:minmax(0,1fr) 306px;gap:10px}button{padding:6px 9px}}
+@media(max-width:830px){.layout{grid-template-columns:1fr}#stage{min-height:260px;height:54vh;flex:auto}#entries{height:160px}}
+</style>
+</head>
+<body>
+<main id="app">
+  <header>
+    <div>
+      <h1>鱼眼相机 · ROI 批量标注</h1>
+      <p id="fileState" aria-live="polite"></p>
+    </div>
+    <div class="row">
+      <input id="yamlFile" type="file" hidden accept=".yaml,.yml">
+      <button id="importYaml" title="打开工具生成的汇总文件，合并到当前列表">打开汇总 YAML</button>
+      <button id="writeYaml" hidden>保存到文件…</button>
+      <button id="exportYaml" class="primary" disabled>下载汇总 YAML</button>
+    </div>
+  </header>
+  <p id="warning" role="alert"></p>
+  <div class="layout">
+    <div class="panel">
+      <nav class="row" aria-label="载入与核对图片">
+        <input id="files" type="file" multiple hidden accept="image/jpeg,image/png,.jpg,.jpeg,.png">
+        <input id="folder" type="file" multiple webkitdirectory hidden>
+        <button id="add" class="light">添加原图</button>
+        <button id="addFolder" title="选择含 picture/cam_N 的 case 文件夹或其上级目录">批量选目录</button>
+        <button id="prev" disabled>上一帧</button><select id="frames" aria-label="选择图片" disabled><option>尚无图片</option></select><button id="next" disabled>下一帧</button>
+        <button id="fit" disabled>适应画布</button>
+      </nav>
+      <div id="stage">
+        <canvas id="canvas" aria-label="在图像上依次点击有效区边界"></canvas>
+        <div id="empty">
+          <strong>选择同一相机的一张或多张原图</strong>
+          <div>也可选择 case 文件夹或上级目录，自动识别 case / picture / cam_N 下的 JPG 和 PNG。</div>
+          <button id="start" class="primary">选择原图</button>
+        </div>
+      </div>
+      <footer>
+        <div class="row">
+          <button id="undo" disabled>撤销</button><button id="clear" disabled>清空顶点</button>
+          <button id="reset" class="text" disabled>移除图片</button>
+        </div>
+        <span id="info" class="mono">—</span><span id="coords" class="mono">x — &nbsp; y —</span>
+      </footer>
+    </div>
+    <aside>
+      <section>
+        <div class="between"><h2>当前标注</h2><button id="newEntry" class="light">＋ 新建标注</button></div>
+        <div class="fields">
+          <label>Case 名<input id="caseName" list="caseNames" placeholder="例如 003_fuxiang1230" autocomplete="off"></label>
+          <datalist id="caseNames"></datalist>
+          <label>Cam 编号<input id="cam" inputmode="numeric" list="camNames" autocomplete="off" value="9"></label>
+          <datalist id="camNames"><option value="9">前</option><option value="10">左</option><option value="11">后</option><option value="12">右</option></datalist>
+        </div>
+        <p>9 前　10 左　11 后　12 右，也可填其他编号。</p>
+        <div id="status" aria-live="polite"></div>
+        <div class="actions">
+          <button id="save" class="primary" disabled>加入汇总</button>
+          <button id="nextCam" disabled title="加入当前标注，切换到下一条待标注相机">加入并继续</button>
+        </div>
+      </section>
+      <section>
+        <div class="between"><h2 id="count">标注列表</h2><button class="text danger" id="remove">删除当前项</button></div>
+        <div id="entries" aria-label="标注列表"></div>
+        <p>点击列表可切换。草稿仅在本页保留，加入汇总后请写入文件或下载。</p>
+      </section>
+      <details>
+        <summary>当前相机的 YAML 片段</summary>
+        <textarea id="output" readonly spellcheck="false" aria-label="YAML 预览" placeholder="有效多边形会在这里生成配置片段"></textarea>
+        <button id="download" disabled>下载单路 mask_roi</button>
+        <p>单路片段可合入对应 cam_N 节点。原标定文件请另存备份。</p>
+      </details>
+    </aside>
+  </div>
+  <p id="controls"><b>绘制</b>　沿保留区域依次单击，第 3 点起自动闭合，暗色区将被排除。拖动顶点调整，右键删点，Alt + 单击边线插点。<br>
+    <b>核对</b>　滚轮缩放，Shift + 拖动平移，← → 切换同一相机的帧。原点在左上，坐标为原图像素。图片只在本机处理。</p>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const canvas = $('canvas'), ctx = canvas.getContext('2d');
+function draft(name='',cam='9') {
+  return {name, cam, files:[], index:0, width:0, height:0, points:[], history:[], saved:null};
+}
+let active=draft(), entries=[active], bitmap=null, busy=false;
+let linkedFile=null, linkedText='', lastExport='', syncLabel='';
+let viewport={w:1,h:1}, zoom=1, dx=0, dy=0, drag=null;
+const canLink=typeof window.showSaveFilePicker==='function' && typeof window.showOpenFilePicker==='function';
+const pickerTypes=[{description:'ROI 汇总 YAML', accept:{'application/x-yaml':['.yaml','.yml']}}];
+$('writeYaml').hidden=!canLink;
+$('addFolder').hidden=!('webkitdirectory' in $('folder'));
+
+function message(text='',error=false) {
+  $('warning').className=error?'error':'';
+  $('warning').textContent=text;
+}
+async function run(task) {
+  if (busy || drag) return;
+  busy=true;
+  $('app').inert=true;
+  message();
+  try { await task(); }
+  catch (e) {
+    if (e.name!=='AbortError') message(e.message || String(e),true);
+  } finally {
+    busy=false;
+    $('app').inert=false;
+    update();
+  }
+}
+
+function cross(a,b,c) {
+  return (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0]);
+}
+function onSegment(a,b,p) {
+  return cross(a,b,p) === 0 && p.every((x,i) => x >= Math.min(a[i],b[i]) && x <= Math.max(a[i],b[i]));
+}
+function intersects(a,b,c,d) {
+  return onSegment(a,b,c) || onSegment(a,b,d) || onSegment(c,d,a) || onSegment(c,d,b) ||
+    (Math.sign(cross(a,b,c))*Math.sign(cross(a,b,d)) < 0 &&
+     Math.sign(cross(c,d,a))*Math.sign(cross(c,d,b)) < 0);
+}
+function validate(p,w,h) {
+  const n = p.length;
+  if (n < 3) return '至少需要 3 个顶点';
+  if (p.some(([x,y]) => !Number.isInteger(x) || !Number.isInteger(y) || x<0 || y<0 || x>=w || y>=h))
+    return '顶点超出原图或坐标无效';
+  if (new Set(p.map(q=>q.join(','))).size !== n) return '存在重复顶点，请删除或移开';
+  for (let i=0;i<n;i++) {
+    const a=p[i], b=p[(i+1)%n], c=p[(i+2)%n];
+    if (onSegment(a,b,c) || onSegment(b,c,a)) return '相邻边重叠，请调整顶点';
+    for (let j=i+2;j<n;j++) {
+      if (i===0 && j===n-1) continue;
+      if (intersects(a,b,p[j],p[(j+1)%n])) return '边界自交或相切，请调整顶点';
+    }
+  }
+  return '';
+}
+function yaml(p,w,h) {
+  return '  # 手工估计的有效区，原图 '+w+' x '+h+' 像素，未经原厂标定确认\n'+
+    '  mask_roi:\n    cols: 2\n    data: ['+p.flat().join(',')+']\n    rows: '+p.length+'\n';
+}
+// The saved snapshot participates in YAML. Drafts, images and undo stay in this tab.
+function camId(value) {
+  const s=String(value).trim().replace(/^cam_/i,'');
+  return /^\d+$/.test(s) && Number.isSafeInteger(+s) ? String(+s) : '';
+}
+function validName(name) {
+  return name.trim()!=='' && !/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/.test(name);
+}
+function sameKey(a,b) {
+  return a.name.trim()===b.name.trim() && camId(a.cam)===camId(b.cam);
+}
+function label(r) {
+  return (r.name.trim() || '未命名')+' / cam_'+(camId(r.cam) || '?');
+}
+function modified(r) {
+  return r.saved ? !sameKey(r,r.saved) || r.points!==r.saved.points : r.points.length>0;
+}
+function unused(r) {
+  return !r.saved && !r.points.length && !r.files.length && !r.history.length;
+}
+function savedRows() {
+  return entries.filter(r=>r.saved).map(r=>r.saved);
+}
+function groupByCase(rows) {
+  const cases=new Map();
+  for (const r of rows) {
+    const name=r.name.trim();
+    if (!cases.has(name)) cases.set(name,[]);
+    cases.get(name).push(r);
+  }
+  for (const group of cases.values()) group.sort((a,b)=>Number(camId(a.cam))-Number(camId(b.cam)));
+  return cases;
+}
+function setState(button,r) {
+  const state=button.lastElementChild;
+  state.textContent=r.saved ? (modified(r)?'已修改':'已加入') : (r.points.length?'草稿':'待画');
+  state.className=modified(r)?'pending':'';
+  button.title=label(r)+' · '+r.files.length+' 帧 · '+r.points.length+' 个顶点';
+}
+function renderList() {
+  const groups=groupByCase(entries.filter(r=>!unused(r) || r.name.trim()));
+  const list=$('entries'), buttons=document.createDocumentFragment();
+  const options=[];
+  for (const [name,records] of groups) {
+    if (name) options.push(new Option(name));
+    for (const r of records) {
+      const button=document.createElement('button');
+      button.dataset.case=name;
+      button.dataset.cam=camId(r.cam);
+      button.setAttribute('aria-current',String(active===r));
+      const title=document.createElement('span'), cam=document.createElement('b'), state=document.createElement('small');
+      title.textContent=name || '未命名';
+      cam.textContent='/ cam_'+(camId(r.cam) || '?');
+      button.append(title,cam,state);
+      setState(button,r);
+      button.onclick=()=>run(()=>activate(r));
+      buttons.append(button);
+    }
+  }
+  if (!groups.size) {
+    const help=document.createElement('p');
+    help.textContent='填好 case 名和相机编号，画完后点「加入汇总」。同一 case 可添加多路相机。';
+    buttons.append(help);
+  }
+  list.replaceChildren(buttons);
+  $('caseNames').replaceChildren(...options);
+  $('remove').disabled=unused(active) && !active.name.trim();
+}
+function refreshSummary() {
+  const rows=savedRows(), count=rows.length;
+  const sync=summaryYaml(rows)===lastExport;
+  $('count').textContent='标注列表 · 已加入 '+count+' 路';
+  $('writeYaml').disabled=$('exportYaml').disabled=!count && !linkedFile && sync;
+  $('writeYaml').textContent=linkedFile?'写回原文件':'保存到文件…';
+  const file=linkedFile ? '关联文件 '+linkedFile.name+' · ' : '';
+  $('fileState').textContent=file+(count || linkedFile || !sync ?
+    groupByCase(rows).size+' 个 case · '+count+' 路相机 · '+(sync?syncLabel:linkedFile?'待写回':'待保存或下载') :
+    '每个 case 的每路相机保存一个有效区，多帧共用。');
+}
+function update(rebuild=true) {
+  const {points,width,height,files,history,saved}=active;
+  const error=validate(points,width,height), n=points.length;
+  const nameOk=validName(active.name), camOk=!!camId(active.cam);
+  let status=n ? n+' 个顶点 · '+(error || '几何检查通过') :
+    (bitmap ? '沿有效区点击，至少需要 3 个顶点' : '等待载入原图');
+  if (!error && (!nameOk || !camOk)) status+=nameOk?' · 请输入非负整数编号':' · 请填写有效的 case 名';
+  else if (saved && !bitmap) status+=' · 可添加同路原图核对';
+  $('status').textContent=status;
+  $('status').className=n>=3 && (error || !nameOk || !camOk) ? 'error' : '';
+  $('output').value=error ? '' : yaml(points,width,height);
+  $('save').disabled=!!error || !nameOk || !camOk || (saved && !modified(active));
+  $('save').textContent=!saved?'加入汇总':modified(active)?'更新汇总':'已加入汇总';
+  $('nextCam').disabled=!!error || !nameOk || !camOk;
+  $('nextCam').textContent=saved && !modified(active)?'下一相机':'加入并继续';
+  $('download').disabled=!!error;
+  $('undo').disabled=!history.length;
+  $('clear').disabled=!n || !bitmap;
+  $('fit').disabled=!width;
+  $('reset').disabled=!files.length;
+  $('prev').disabled=$('next').disabled=$('frames').disabled=files.length<2;
+  $('empty').hidden=!!width;
+  if (!drag) {
+    if (rebuild) renderList();
+    else {
+      const button=$('entries').querySelector('[aria-current=true]');
+      if (button) setState(button,active);
+    }
+  }
+  draw();
+}
+function transform() {
+  const {width,height}=active;
+  const s = Math.min(viewport.w/width,viewport.h/height)*zoom;
+  return {s, x:(viewport.w-width*s)/2+dx, y:(viewport.h-height*s)/2+dy};
+}
+function draw() {
+  const {width,height,points,files,index}=active;
+  const {w,h} = viewport;
+  ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+  ctx.clearRect(0,0,w,h);
+  if (!width) { $('info').textContent='—'; return; }
+  const {s,x,y} = transform();
+  $('info').textContent = width+' × '+height+'  |  '+(bitmap?(index+1)+' / '+files.length:'仅轮廓')+'  |  '+Math.round(zoom*100)+'%';
+  if (bitmap) ctx.drawImage(bitmap,x,y,width*s,height*s);
+  else { ctx.fillStyle='#354b61'; ctx.fillRect(x,y,width*s,height*s); }
+  if (!points.length) return;
+  const line = new Path2D();
+  points.forEach(([u,v],i) => line[i?'lineTo':'moveTo'](x+(u+.5)*s,y+(v+.5)*s));
+  if (points.length>=3) {
+    line.closePath();
+    const exterior = new Path2D(line);
+    exterior.rect(x,y,width*s,height*s);
+    ctx.fillStyle='rgba(17,13,40,.62)'; ctx.fill(exterior,'evenodd');
+  }
+  ctx.strokeStyle='#101d28'; ctx.lineWidth=3.5; ctx.stroke(line);
+  ctx.strokeStyle='#47f6ce'; ctx.lineWidth=1.8; ctx.stroke(line);
+  points.forEach(([u,v],i)=>{
+    ctx.beginPath(); ctx.arc(x+(u+.5)*s,y+(v+.5)*s,4.4,0,2*Math.PI);
+    ctx.fillStyle=i?'#46ffcf':'#ffbf3c'; ctx.fill();
+    ctx.strokeStyle='#0b2334'; ctx.lineWidth=1.5; ctx.stroke();
+  });
+}
+new ResizeObserver(()=>{
+  const {width:w,height:h} = canvas.getBoundingClientRect();
+  if (!w || !h) return;
+  viewport = {w,h}; canvas.width=Math.round(w*devicePixelRatio); canvas.height=Math.round(h*devicePixelRatio);
+  draw();
+}).observe($('stage'));
+function fit() { zoom=1; dx=dy=0; draw(); }
+function position(e) {
+  const {width,height}=active;
+  const box=canvas.getBoundingClientRect(), {s,x,y}=transform();
+  const u=e.clientX-box.left, v=e.clientY-box.top;
+  const a=(u-x)/s, b=(v-y)/s;
+  return {u,v, a,b, inside:a>=0&&a<width&&b>=0&&b<height,
+    point:[Math.max(0,Math.min(width-1,Math.floor(a))),Math.max(0,Math.min(height-1,Math.floor(b)))]};
+}
+function nearest(p, edge) {
+  const {points}=active;
+  let result=-1, distance=10/transform().s;
+  points.forEach(([x,y],i)=>{
+    const [a,b]=points[(i+1)%points.length], u=p.a-x-.5, v=p.b-y-.5;
+    const r=a-x, t=b-y;
+    const k=edge ? Math.max(0,Math.min(1,(u*r+v*t)/(r*r+t*t||1))) : 0;
+    const d=Math.hypot(u-k*r,v-k*t);
+    if (d<distance) { distance=d; result=i; }
+  });
+  return result;
+}
+function commit(next) {
+  active.history.push(active.points);
+  active.points=next;
+  message();
+  update(false);
+}
+canvas.oncontextmenu=e=>e.preventDefault();
+canvas.onpointerdown=e=>{
+  const {points}=active;
+  if (!active.width || drag || (e.button!==0 && e.button!==2)) return;
+  if (!bitmap && !(e.shiftKey && e.button===0)) return;
+  const p=position(e), i=nearest(p,false);
+  if (e.button===2) {
+    if (i>=0) commit(points.filter((_,j)=>j!==i));
+    return;
+  }
+  if (e.shiftKey) drag={pan:true,x:p.u-dx,y:p.v-dy};
+  else if (i>=0) drag={i,start:points};
+  else if (p.inside) {
+    let j=points.length;
+    if (e.altKey) {
+      const k=nearest(p,true);
+      if (k<0 || points.length<2) return;
+      j=k+1;
+    }
+    commit([...points.slice(0,j),p.point,...points.slice(j)]); return;
+  } else return;
+  drag.id=e.pointerId; canvas.setPointerCapture(e.pointerId);
+};
+canvas.onpointermove=e=>{
+  if (!active.width) return;
+  const p=position(e);
+  $('coords').textContent=p.inside ? 'x '+p.point[0]+'   y '+p.point[1] : '—';
+  if (!drag || drag.id!==e.pointerId) return;
+  if (drag.pan) { dx=p.u-drag.x; dy=p.v-drag.y; draw(); }
+  else { active.points=active.points.slice(); active.points[drag.i]=p.point; update(); }
+};
+canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>{
+  if (!drag || drag.id!==e.pointerId) return;
+  if (!drag.pan) {
+    if (e.type==='pointercancel') active.points=drag.start;
+    else if (active.points!==drag.start) active.history.push(drag.start);
+  }
+  drag=null; update(false);
+};
+canvas.addEventListener('wheel',e=>{
+  if (!active.width || drag) return;
+  e.preventDefault();
+  const p=position(e), old=zoom;
+  zoom=Math.max(1,Math.min(20,zoom*Math.exp(-e.deltaY*.0016)));
+  if (zoom===1) { fit(); return; }
+  dx+=(p.u-viewport.w/2-dx)*(1-zoom/old);
+  dy+=(p.v-viewport.h/2-dy)*(1-zoom/old);
+  draw();
+},{passive:false});
+$('fit').onclick=fit;
+$('undo').onclick=()=>{ if (!drag && active.history.length) { active.points=active.history.pop(); message(); update(false); } };
+$('clear').onclick=()=>{ if (!drag && active.points.length) commit([]); };
+// Retain file handles for other cameras, but decode only the displayed frame.
+async function decode(file) {
+  let img;
+  try { img=await createImageBitmap(file,{imageOrientation:'none'}); }
+  catch (err) {
+    if (!(err instanceof TypeError)) throw err;
+    img=await createImageBitmap(file);
+  }
+  if (active.width && (active.width!==img.width || active.height!==img.height)) {
+    img.close();
+    throw Error('尺寸不符，需 '+active.width+' × '+active.height);
+  }
+  active.width=img.width;
+  active.height=img.height;
+  return img;
+}
+function setBitmap(img) {
+  bitmap?.close();
+  bitmap=img;
+}
+function refreshFrames() {
+  const options=active.files.map((file,i)=>new Option((i+1)+' · '+file.name));
+  $('frames').replaceChildren(...(options.length ? options : [new Option('尚无图片')]));
+  $('frames').selectedIndex=active.index;
+}
+async function loadFrame(i) {
+  const {files}=active;
+  let error='', skipped=0;
+  while (files.length) {
+    i=(i+files.length)%files.length;
+    try {
+      setBitmap(await decode(files[i]));
+      active.index=i;
+      break;
+    } catch (e) {
+      error=files[i].name+'（'+e.message+'）';
+      files.splice(i,1);
+      skipped++;
+    }
+  }
+  if (!files.length) { setBitmap(null); active.index=0; }
+  if (skipped) message('已跳过 '+skipped+' 张无法使用的图片，'+error,true);
+  refreshFrames();
+}
+async function activate(r) {
+  if (r!==active && unused(active)) entries=entries.filter(item=>item!==active);
+  if (!entries.includes(r)) entries.push(r);
+  active=r;
+  setBitmap(null);
+  zoom=1; dx=dy=0;
+  $('caseName').value=r.name;
+  $('cam').value=r.cam;
+  $('coords').textContent='—';
+  refreshFrames();
+  update();
+  await loadFrame(r.index);
+  update();
+  const list=$('entries'), current=list.querySelector('[aria-current=true]');
+  if (current) list.scrollTop=current.offsetTop-list.firstElementChild.offsetTop-list.clientHeight/2+current.offsetHeight/2;
+}
+function show(i) {
+  if (active.files.length>1) run(()=>loadFrame(i));
+}
+$('prev').onclick=()=>show(active.index-1);
+$('next').onclick=()=>show(active.index+1);
+$('frames').onchange=e=>show(e.target.selectedIndex);
+document.addEventListener('keydown',e=>{
+  if (busy || drag || e.target.matches('select,textarea,input')) return;
+  if ((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z') { e.preventDefault(); $('undo').click(); }
+  if (e.key==='ArrowLeft') show(active.index-1);
+  if (e.key==='ArrowRight') show(active.index+1);
+});
+$('start').onclick=$('add').onclick=()=>$('files').click();
+$('files').onchange=e=>{
+  const files=[...e.target.files]; e.target.value='';
+  if (!files.length) return;
+  run(async()=>{
+    message('正在读取图片…');
+    const skipped=[];
+    for (const file of files) {
+      try {
+        if (!/\.(png|jpe?g)$/i.test(file.name)) throw Error('格式不符');
+        const img=await decode(file);
+        if (!bitmap) setBitmap(img); else img.close();
+        active.files.push(file);
+      } catch (e) { skipped.push(file.name+'（'+e.message+'）'); }
+    }
+    refreshFrames();
+    message(skipped.length?'已跳过 '+skipped.slice(0,3).join('、'):'',!!skipped.length);
+  });
+};
+$('reset').onclick=()=>run(async()=>{
+  if (!confirm('移除当前相机的图片？已画的顶点会保留。')) return;
+  active.files=[];
+  if (!active.points.length && !active.history.length && !active.saved) active.width=active.height=0;
+  await activate(active);
+});
+$('addFolder').onclick=()=>$('folder').click();
+$('folder').onchange=e=>{
+  const files=[...e.target.files]; e.target.value='';
+  if (!files.length) return;
+  run(async()=>{
+    const groups=new Map();
+    for (const file of files) {
+      const m=file.webkitRelativePath.match(/(?:^|\/)([^/]+)\/picture\/cam_(\d+)\/[^/]+\.(?:jpe?g|png)$/i);
+      if (!m || !camId(m[2])) continue;
+      const name=m[1], cam=camId(m[2]), key=JSON.stringify([name,cam]);
+      const path=file.webkitRelativePath.slice(0,-file.name.length);
+      if (!groups.has(key)) groups.set(key,{name,cam,path,files:[]});
+      const group=groups.get(key);
+      if (path!==group.path) throw Error(label(group)+' 来自多个目录，请分开选择。');
+      group.files.push(file);
+    }
+    if (!groups.size) throw Error('未找到 case/picture/cam_N/*.jpg 或 PNG。请选择 case 目录或其上级。');
+    const tasks=[];
+    for (const records of groupByCase(groups.values()).values()) {
+      for (const g of records) {
+        const matches=entries.filter(r=>sameKey(g,r) || (r.saved && sameKey(g,r.saved)));
+        if (matches.length>1 || matches.some(r=>!sameKey(g,r))) throw Error(label(g)+' 与当前草稿冲突，请先处理重名或改名。');
+        tasks.push([matches[0] || draft(g.name,g.cam),g.files]);
+      }
+    }
+    let count=0;
+    for (const [r,frames] of tasks) {
+      if (!entries.includes(r)) entries.push(r);
+      const seen=new Set(r.files.map(f=>f.name));
+      for (const file of frames.sort((a,b)=>a.name.localeCompare(b.name))) {
+        if (!seen.has(file.name)) { r.files.push(file); count++; }
+      }
+    }
+    message('识别到 '+tasks.length+' 路相机，新增 '+count+' 帧。切到各帧时检查尺寸。');
+    await activate((tasks.find(([r])=>!r.saved) || tasks[0])[0]);
+  });
+};
+
+$('caseName').oninput=$('cam').oninput=()=>{
+  active.name=$('caseName').value;
+  active.cam=$('cam').value;
+  message();
+  update();
+};
+$('newEntry').onclick=()=>run(()=>activate(draft()));
+$('remove').onclick=()=>run(async()=>{
+  const target=active.saved?'汇总中的 '+label(active.saved):'草稿 '+label(active);
+  const note=active.saved && !sameKey(active,active.saved)?'当前改名为 '+label(active)+' 的草稿也会移除。':'';
+  if (!confirm('从列表移除'+target+'？'+note+'不会删除原图。')) return;
+  const i=entries.indexOf(active);
+  entries.splice(i,1);
+  refreshSummary();
+  await activate(entries[i] || entries[i-1] || draft());
+});
+function saveActive() {
+  const {points,width,height}=active, name=active.name.trim(), cam=camId(active.cam);
+  if (!validName(name) || !cam || validate(points,width,height)) return false;
+  if (entries.some(r=>r!==active && (sameKey(r,active) || (r.saved && sameKey(r.saved,active))))) {
+    throw Error(label(active)+' 已存在，请在列表中选择原条目修改，或填写其他 case 和编号。');
+  }
+  if (active.saved && !modified(active)) return true;
+  if (active.saved && !confirm('确认将汇总中的 '+label(active.saved)+' 更新为当前标注 '+label(active)+'？')) return false;
+  active.name=$('caseName').value=name;
+  active.cam=$('cam').value=cam;
+  // Drawing operations replace point arrays instead of mutating saved ones.
+  active.saved={name,cam,width,height,points};
+  refreshSummary();
+  return true;
+}
+$('save').onclick=()=>run(async()=>{
+  if (saveActive()) message(label(active)+' 已加入汇总。可继续标注，完成后请写入文件或下载。');
+});
+$('nextCam').onclick=()=>run(async()=>{
+  if (!saveActive()) return;
+  const {name,cam}=active;
+  const todo=entries.filter(r=>r!==active && !r.saved && r.files.length);
+  let next=todo.find(r=>r.name===name && +r.cam>+cam) || todo.find(r=>r.name===name) || todo[0];
+  if (!next) {
+    let n=+cam+1;
+    const used=new Set(entries.flatMap(r=>[r,r.saved]).filter(r=>r && r.name===name).map(r=>+r.cam));
+    while (Number.isSafeInteger(n) && used.has(n)) n++;
+    next=draft(name,Number.isSafeInteger(n)?String(n):'');
+  }
+  await activate(next);
+});
+// One mapping per case and camera. Quoted names also round-trip through YAML 1.1.
+function summaryYaml(rows=savedRows()) {
+  if (!rows.length) return 'cases: {}\n';
+  const lines=['cases:'];
+  for (const [name,records] of groupByCase(rows)) {
+    lines.push('  '+JSON.stringify(name)+':');
+    for (const {cam,width,height,points} of records) {
+      lines.push('    cam_'+cam+':','      resolution:',
+        '        width: '+width,'        height: '+height,'      mask_roi:',
+        '        cols: 2','        data: ['+points.flat().join(', ')+']','        rows: '+points.length);
+    }
+  }
+  return lines.join('\n')+'\n';
+}
+function fields(obj,keys,where) {
+  if (!(obj instanceof Map) || obj.size!==keys.length || !keys.every(k=>obj.has(k))) {
+    throw Error(where+' 应当仅含 '+keys.join('、')+'。请打开本工具的汇总 YAML，避免覆盖其他标定字段。');
+  }
+  return keys.map(k=>obj.get(k));
+}
+function parseSummary(text) {
+  const doc=jsyaml.load(text,{schema:jsyaml.CORE_SCHEMA.withTags(jsyaml.realMapTag),maxAliases:0,maxDepth:12});
+  const [cases]=fields(doc,['cases'],'汇总文件');
+  if (!(cases instanceof Map)) throw Error('cases 应当是 case 名与相机配置的映射。');
+  const rows=[];
+  for (const [name,cameras] of cases) {
+    if (typeof name!=='string' || !validName(name) || name.trim()!==name) throw Error('case 名应为非空字符串，请加双引号并去掉首尾空格。');
+    if (!(cameras instanceof Map) || !cameras.size) throw Error(name+' 缺少相机配置。');
+    for (const [key,cfg] of cameras) {
+      const cam=camId(key);
+      if (!cam || key!=='cam_'+cam) throw Error(name+' 的相机键应为 cam_数字。');
+      const id=name+' / '+key;
+      const [res,roi]=fields(cfg,['resolution','mask_roi'],id);
+      const [width,height]=fields(res,['width','height'],id+' 的 resolution');
+      const [cols,data,n]=fields(roi,['cols','data','rows'],id+' 的 mask_roi');
+      if (![width,height].every(v=>Number.isSafeInteger(v) && v>0)) throw Error(id+' 的图像尺寸无效。');
+      if (cols!==2 || !Number.isSafeInteger(n) || n<3 || !Array.isArray(data) || data.length!==2*n)
+        throw Error(id+' 的 cols、rows 或 data 长度无效。');
+      if (!data.every(Number.isSafeInteger)) throw Error(id+' 含非整数坐标。');
+      const points=Array.from({length:n},(_,i)=>[data[2*i],data[2*i+1]]);
+      if (points[0].every((v,i)=>v===points[n-1][i])) points.pop();
+      const problem=validate(points,width,height);
+      if (problem) throw Error(id+' 的 ROI 无效，'+problem);
+      rows.push({name,cam,width,height,points});
+    }
+  }
+  return rows;
+}
+async function mergeFile(file,handle=null) {
+  const text=await file.text(), incoming=parseSummary(text);
+  // Prepare every change before mutating anything, including the write-back target.
+  const changes=[];
+  for (const row of incoming) {
+    const matches=entries.filter(r=>sameKey(r,row) || (r.saved && sameKey(r.saved,row)));
+    const r=matches[0];
+    if (matches.length===1 && r.saved && !modified(r) && summaryYaml([r.saved])===summaryYaml([row])) continue;
+    if (r && (matches.length>1 || r.saved || r.points.length || r.history.length ||
+              (r.width && (r.width!==row.width || r.height!==row.height)))) {
+      throw Error(label(row)+' 与现有记录冲突，整份文件未导入。请先检查同名标注或草稿。');
+    }
+    changes.push([r || draft(row.name,row.cam),row]);
+  }
+  if (linkedFile && !confirm('当前关联 '+linkedFile.name+'。合并后将'+(handle?'改为关联 '+file.name:'解除关联')+'，继续吗？')) return;
+  const empty=unused(active) && !active.name.trim();
+  for (const [r,row] of changes) {
+    Object.assign(r,row,{saved:row});
+    if (!entries.includes(r)) entries.push(r);
+  }
+  linkedFile=handle;
+  linkedText=handle ? text : '';
+  lastExport=summaryYaml(incoming);
+  syncLabel=handle?'与文件一致':'已导入';
+  refreshSummary();
+  message('已合并 '+changes.length+' 路，跳过 '+(incoming.length-changes.length)+' 条相同记录。'+
+    (handle?'点击「写回原文件」可更新 '+file.name+'。':'可下载合并后的完整 YAML。'));
+  if (empty && changes.length) await activate(changes[0][0]);
+  else if (changes.some(([r])=>r===active)) await activate(active);
+}
+$('yamlFile').onchange=e=>{
+  const file=e.target.files[0]; e.target.value='';
+  if (file) run(()=>mergeFile(file));
+};
+$('importYaml').onclick=()=>{
+  if (!canLink) { $('yamlFile').click(); return; }
+  run(async()=>{
+    let handles;
+    try { handles=await window.showOpenFilePicker({types:pickerTypes,multiple:false}); }
+    catch (e) {
+      if (e.name==='AbortError') return;
+      $('yamlFile').click();
+      return;
+    }
+    await mergeFile(await handles[0].getFile(),handles[0]);
+  });
+};
+function download(text,name) {
+  const blob=new Blob([text],{type:'text/yaml;charset=utf-8'});
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(blob);
+  link.download=name;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+}
+$('download').onclick=()=>{
+  const {files,points,width,height}=active;
+  if (drag || validate(points,width,height)) return;
+  const name=validName(active.name) && camId(active.cam)
+    ? active.name.trim().replace(/[\\\/:*?"<>|]/g,'_')+'.cam_'+camId(active.cam)
+    : files[0]?.name.replace(/\.[^.]+$/,'') || 'manual';
+  download(yaml(points,width,height),name+'.mask_roi.manual.yaml');
+};
+function checkPending() {
+  const count=entries.filter(modified).length;
+  return !count || confirm('有 '+count+' 条草稿或修改未加入汇总。继续只导出已加入的版本吗？取消可返回编辑。');
+}
+$('exportYaml').onclick=()=>{
+  if (drag || !checkPending()) return;
+  const text=summaryYaml();
+  download(text,'mask_roi.manual.yaml');
+  if (!linkedFile) { lastExport=text; syncLabel='已请求下载'; }
+  refreshSummary();
+  message('已请求下载 '+savedRows().length+' 路标注的汇总副本。'+(linkedFile?'下载不会改动关联文件。':'请确认浏览器已完成下载。'));
+};
+$('writeYaml').onclick=()=>run(async()=>{
+  if (!checkPending()) return;
+  const text=summaryYaml();
+  let handle=linkedFile;
+  if (!handle) {
+    handle=await window.showSaveFilePicker({suggestedName:'mask_roi.manual.yaml',types:pickerTypes});
+    if ((await handle.getFile()).size) throw Error('所选文件已有内容。请用「打开汇总 YAML」合并后写回，或另选新文件。');
+  } else {
+    if (!confirm('将 '+savedRows().length+' 路标注写回 '+handle.name+'？文件将按汇总格式重新生成，注释和原排版不会保留。')) return;
+    if (await handle.requestPermission({mode:'readwrite'})!=='granted') throw Error('未获取写入权限，可下载汇总副本。');
+  }
+  if (await (await handle.getFile()).text()!==(linkedFile?linkedText:'')) {
+    throw Error('文件已在外部修改，已停止写回。请下载副本并核对最新文件。');
+  }
+  const stream=await handle.createWritable();
+  try { await stream.write(text); await stream.close(); }
+  catch (e) { await stream.abort().catch(()=>{}); throw e; }
+  linkedFile=handle;
+  linkedText=lastExport=text;
+  syncLabel='与文件一致';
+  refreshSummary();
+  message('已写入 '+handle.name+'，共 '+savedRows().length+' 路标注。');
+});
+window.addEventListener('beforeunload',e=>{
+  if (busy || entries.some(modified) || summaryYaml()!==lastExport) {
+    e.preventDefault();
+    e.returnValue='';
+  }
+});
+lastExport=summaryYaml();
+refreshSummary();
+update();
+</script>
+<script>
+/* js-yaml 5.6.0 | https://github.com/nodeca/js-yaml
+(The MIT License)
+
+Copyright (C) 2011-2015 by Vitaly Puzrin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+(function(e,t){typeof exports==`object`&&typeof module<`u`?t(exports):typeof define==`function`&&define.amd?define([`exports`],t):(e=typeof globalThis<`u`?globalThis:e||self,t(e.jsyaml={}))})(this,function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Module`});var t=Symbol(`NOT_RESOLVED`);function n(e,n){var r,i,a,o,s,c;return{tagName:e,nodeKind:`scalar`,implicit:(r=n.implicit)!=null&&r,matchByTagPrefix:(i=n.matchByTagPrefix)!=null&&i,implicitFirstChars:(a=n.implicitFirstChars)==null?null:a,resolve:n.resolve,checkPattern:(o=n.checkPattern)==null?(r=>n.resolve(r,!1,e)!==t):o,identify:n.identify,represent:(s=n.represent)==null?(e=>String(e)):s,representTagName:(c=n.representTagName)==null?(()=>e):c}}function r(e,t){var n,r,i,a;let o=t.finalize===void 0;return{tagName:e,nodeKind:`sequence`,implicit:!1,matchByTagPrefix:(n=t.matchByTagPrefix)!=null&&n,create:t.create,addItem:t.addItem,finalize:(r=t.finalize)==null?(e=>e):r,carrierIsResult:o,identify:t.identify,represent:(i=t.represent)==null?(e=>e):i,representTagName:(a=t.representTagName)==null?(()=>e):a}}function i(e,t){var n,r,i,a;let o=t.finalize===void 0;return{tagName:e,nodeKind:`mapping`,implicit:!1,matchByTagPrefix:(n=t.matchByTagPrefix)!=null&&n,create:t.create,addPair:t.addPair,has:t.has,keys:t.keys,get:t.get,finalize:(r=t.finalize)==null?(e=>e):r,carrierIsResult:o,identify:t.identify,represent:(i=t.represent)==null?(e=>e):i,representTagName:(a=t.representTagName)==null?(()=>e):a}}var a=n(`tag:yaml.org,2002:str`,{resolve:e=>e,identify:e=>typeof e==`string`}),o=[``,`~`,`null`,`Null`,`NULL`],s=n(`tag:yaml.org,2002:null`,{implicit:!0,implicitFirstChars:[``,`~`,`n`,`N`],resolve:e=>o.indexOf(e)===-1?t:null,identify:e=>e===null,represent:()=>`null`}),c=n(`tag:yaml.org,2002:null`,{implicit:!0,implicitFirstChars:[`n`],resolve:(e,n)=>e===`null`||n&&e===``?null:t,identify:e=>e===null,represent:()=>`null`}),l=[``,`~`,`null`,`Null`,`NULL`],u=n(`tag:yaml.org,2002:null`,{implicit:!0,implicitFirstChars:[``,`~`,`n`,`N`],resolve:e=>l.indexOf(e)===-1?t:null,identify:e=>e===null,represent:()=>`null`}),d=[`true`,`True`,`TRUE`],f=[`false`,`False`,`FALSE`],p=n(`tag:yaml.org,2002:bool`,{implicit:!0,implicitFirstChars:[`t`,`T`,`f`,`F`],resolve:e=>d.indexOf(e)!==-1||f.indexOf(e)===-1&&t,identify:e=>Object.prototype.toString.call(e)===`[object Boolean]`,represent:e=>e?`true`:`false`}),m=[`true`],h=[`false`],ee=n(`tag:yaml.org,2002:bool`,{implicit:!0,implicitFirstChars:[`t`,`f`],resolve:e=>m.indexOf(e)!==-1||h.indexOf(e)===-1&&t,identify:e=>Object.prototype.toString.call(e)===`[object Boolean]`,represent:e=>e?`true`:`false`}),te=[`true`,`True`,`TRUE`,`y`,`Y`,`yes`,`Yes`,`YES`,`on`,`On`,`ON`],ne=[`false`,`False`,`FALSE`,`n`,`N`,`no`,`No`,`NO`,`off`,`Off`,`OFF`],re=n(`tag:yaml.org,2002:bool`,{implicit:!0,implicitFirstChars:[`y`,`Y`,`n`,`N`,`t`,`T`,`f`,`F`,`o`,`O`],resolve:e=>te.indexOf(e)!==-1||ne.indexOf(e)===-1&&t,identify:e=>Object.prototype.toString.call(e)===`[object Boolean]`,represent:e=>e?`true`:`false`}),ie=RegExp(`^(?:0o[0-7]+|0x[0-9a-fA-F]+|[-+]?[0-9]+)$`),ae=RegExp(`^(?:[-+]?0b[0-1]+|[-+]?0o[0-7]+|[-+]?0x[0-9a-fA-F]+|[-+]?[0-9]+)$`);function oe(e){let t=e,n=1;return(t[0]===`-`||t[0]===`+`)&&(t[0]===`-`&&(n=-1),t=t.slice(1)),t.startsWith(`0b`)?n*parseInt(t.slice(2),2):t.startsWith(`0o`)?n*parseInt(t.slice(2),8):t.startsWith(`0x`)?n*parseInt(t.slice(2),16):n*parseInt(t,10)}function se(e){return ie.test(e)}function ce(e,n){if(n){if(!ae.test(e))return t}else if(!se(e))return t;let r=oe(e);return Number.isFinite(r)?r:t}var le=n(`tag:yaml.org,2002:int`,{implicit:!0,implicitFirstChars:[`-`,`+`,...`0123456789`],resolve:ce,checkPattern:se,identify:e=>Number.isInteger(e)&&!Object.is(e,-0)&&e.toString(10).indexOf(`e`)<0,represent:e=>e.toString(10)}),ue=RegExp(`^-?(?:0|[1-9][0-9]*)$`),de=RegExp(`^(?:[-+]?0b[0-1]+|[-+]?0o[0-7]+|[-+]?0x[0-9a-fA-F]+|[-+]?[0-9]+)$`);function fe(e){let t=e,n=1;return(t[0]===`-`||t[0]===`+`)&&(t[0]===`-`&&(n=-1),t=t.slice(1)),t.startsWith(`0b`)?n*parseInt(t.slice(2),2):t.startsWith(`0o`)?n*parseInt(t.slice(2),8):t.startsWith(`0x`)?n*parseInt(t.slice(2),16):n*parseInt(t,10)}function pe(e){return ue.test(e)}function me(e,n){if(n){if(!de.test(e))return t}else if(!pe(e))return t;let r=fe(e);return Number.isFinite(r)?r:t}var he=n(`tag:yaml.org,2002:int`,{implicit:!0,implicitFirstChars:[`-`,...`0123456789`],resolve:me,checkPattern:pe,identify:e=>Number.isInteger(e)&&!Object.is(e,-0)&&e.toString(10).indexOf(`e`)<0,represent:e=>e.toString(10)}),ge=RegExp(`^(?:[-+]?0b[0-1_]+|[-+]?0[0-7_]+|[-+]?0x[0-9a-fA-F_]+|[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+|[-+]?(?:0|[1-9][0-9_]*))$`);function _e(e){let t=e.replace(/_/g,``),n=1;if((t[0]===`-`||t[0]===`+`)&&(t[0]===`-`&&(n=-1),t=t.slice(1)),t.startsWith(`0b`))return n*parseInt(t.slice(2),2);if(t.startsWith(`0x`))return n*parseInt(t.slice(2),16);if(t.includes(`:`)){let e=0;for(let n of t.split(`:`))e=e*60+Number(n);return n*e}return t!==`0`&&t[0]===`0`?n*parseInt(t,8):n*parseInt(t,10)}function ve(e){return ge.test(e)}function ye(e){if(!ve(e))return t;let n=_e(e);return Number.isFinite(n)?n:t}var be=n(`tag:yaml.org,2002:int`,{implicit:!0,implicitFirstChars:[`-`,`+`,...`0123456789`],resolve:ye,checkPattern:ve,identify:e=>Number.isInteger(e)&&!Object.is(e,-0)&&e.toString(10).indexOf(`e`)<0,represent:e=>e.toString(10)}),xe=RegExp(`^(?:[-+]?[0-9]+(?:\\.[0-9]*)?(?:[eE][-+]?[0-9]+)?|[-+]?\\.[0-9]+(?:[eE][-+]?[0-9]+)?|[-+]?\\.(?:inf|Inf|INF)|\\.(?:nan|NaN|NAN))$`),Se=RegExp(`^(?:[-+]?\\.(?:inf|Inf|INF)|\\.(?:nan|NaN|NAN))$`);function Ce(e){return xe.test(e)}function we(e){if(!Ce(e))return t;let n=e.toLowerCase(),r=n[0]===`-`?-1:1;if(`+-`.includes(n[0])&&(n=n.slice(1)),n===`.inf`)return r===1?1/0:-1/0;if(n===`.nan`)return NaN;let i=r*parseFloat(n);return Number.isFinite(i)||Se.test(e)?i:t}function Te(e){if(isNaN(e))return`.nan`;if(e===1/0)return`.inf`;if(e===-1/0)return`-.inf`;if(Object.is(e,-0))return`-0.0`;let t=e.toString(10);return/^[-+]?[0-9]+e/.test(t)?t.replace(`e`,`.e`):t}var Ee=n(`tag:yaml.org,2002:float`,{implicit:!0,implicitFirstChars:[`-`,`+`,`.`,...`0123456789`],resolve:we,checkPattern:Ce,identify:e=>typeof e==`number`&&(!Number.isInteger(e)||Object.is(e,-0)||e.toString(10).indexOf(`e`)>=0),represent:Te}),De=RegExp(`^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]*)?(?:[eE][-+]?[0-9]+)?$`),Oe=RegExp(`^(?:[-+]?[0-9]+(?:\\.[0-9]*)?(?:[eE][-+]?[0-9]+)?|[-+]?\\.[0-9]+(?:[eE][-+]?[0-9]+)?|[-+]?\\.(?:inf|Inf|INF)|\\.(?:nan|NaN|NAN))$`);function ke(e){return De.test(e)}function Ae(e,n){if(n){if(!Oe.test(e))return t;let n=e.toLowerCase(),r=n[0]===`-`?-1:1;if(`+-`.includes(n[0])&&(n=n.slice(1)),n===`.inf`)return r===1?1/0:-1/0;if(n===`.nan`)return NaN;let i=r*parseFloat(n);return Number.isFinite(i)?i:t}if(!ke(e))return t;let r=Number(e);return Number.isFinite(r)?r:t}function je(e){if(isNaN(e))return`.nan`;if(e===1/0)return`.inf`;if(e===-1/0)return`-.inf`;if(Object.is(e,-0))return`-0.0`;let t=e.toString(10);return/^[-+]?[0-9]+e/.test(t)?t.replace(`e`,`.e`):t}var Me=n(`tag:yaml.org,2002:float`,{implicit:!0,implicitFirstChars:[`-`,...`0123456789`],resolve:Ae,checkPattern:ke,identify:e=>typeof e==`number`&&(!Number.isInteger(e)||Object.is(e,-0)||e.toString(10).indexOf(`e`)>=0),represent:je}),Ne=RegExp(`^(?:[-+]?(?:(?:[0-9][0-9_]*)?\\.[0-9_]*)(?:[eE][-+][0-9]+)?|[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\\.[0-9_]*|[-+]?\\.(?:inf|Inf|INF)|\\.(?:nan|NaN|NAN))$`),Pe=RegExp(`^(?:[-+]?\\.(?:inf|Inf|INF)|\\.(?:nan|NaN|NAN))$`);function Fe(e){return Ne.test(e)}function Ie(e){if(!Fe(e))return t;let n=e.toLowerCase().replace(/_/g,``),r=n[0]===`-`?-1:1;if(`+-`.includes(n[0])&&(n=n.slice(1)),n===`.inf`)return r===1?1/0:-1/0;if(n===`.nan`)return NaN;let i=0;if(n.includes(`:`)){for(let e of n.split(`:`))i=i*60+Number(e);i*=r}else i=r*parseFloat(n);return Number.isFinite(i)||Pe.test(e)?i:t}function Le(e){if(isNaN(e))return`.nan`;if(e===1/0)return`.inf`;if(e===-1/0)return`-.inf`;if(Object.is(e,-0))return`-0.0`;let t=e.toString(10);return/^[-+]?[0-9]+e/.test(t)?t.replace(`e`,`.e`):t}var Re=n(`tag:yaml.org,2002:float`,{implicit:!0,implicitFirstChars:[`-`,`+`,`.`,...`0123456789`],resolve:Ie,checkPattern:Fe,identify:e=>typeof e==`number`&&(!Number.isInteger(e)||Object.is(e,-0)||e.toString(10).indexOf(`e`)>=0),represent:Le}),ze=n(`tag:yaml.org,2002:merge`,{implicit:!0,implicitFirstChars:[`<`],resolve:(e,n)=>e===`<<`||n&&e===``?`<<`:t,identify:()=>!1}),Be=/^[A-Za-z0-9+/]*={0,2}$/;function Ve(e){let n=e.replace(/\s/g,``);if(n.length%4!=0||!Be.test(n))return t;let r=atob(n),i=new Uint8Array(r.length);for(let e=0;e<r.length;e++)i[e]=r.charCodeAt(e);return i}function He(e){let t=``;for(let n=0;n<e.length;n++)t+=String.fromCharCode(e[n]);return btoa(t)}var Ue=n(`tag:yaml.org,2002:binary`,{resolve:Ve,identify:e=>Object.prototype.toString.call(e)===`[object Uint8Array]`,represent:He}),We=RegExp(`^([0-9][0-9][0-9][0-9])-([0-9][0-9])-([0-9][0-9])$`),Ge=RegExp(`^([0-9][0-9][0-9][0-9])-([0-9][0-9]?)-([0-9][0-9]?)(?:[Tt]|[ \\t]+)([0-9][0-9]?):([0-9][0-9]):([0-9][0-9])(?:\\.([0-9]*))?(?:[ \\t]*(Z|([-+])([0-9][0-9]?)(?::([0-9][0-9]))?))?$`);function Ke(e,t,n,r=0,i=0,a=0,o=0){let s=new Date(Date.UTC(e,t,n,r,i,a,o));return s.setUTCFullYear(e,t,n),s}function qe(e){return We.test(e)||Ge.test(e)}function Je(e){let n=We.exec(e);if(n===null&&(n=Ge.exec(e)),n===null)return t;let r=+n[1],i=n[2]-1,a=+n[3];if(!n[4]){let e=Ke(r,i,a);return e.getUTCFullYear()!==r||e.getUTCMonth()!==i||e.getUTCDate()!==a?t:e}let o=+n[4],s=+n[5],c=+n[6],l=0;if(o>23||s>59||c>59)return t;if(n[7]){let e=n[7].slice(0,3);for(;e.length<3;)e+=`0`;l=+e}let u=Ke(r,i,a,o,s,c,l);if(u.getUTCFullYear()!==r||u.getUTCMonth()!==i||u.getUTCDate()!==a)return t;if(n[9]){let e=+n[10],r=+(n[11]||0);if(e>23||r>59)return t;let i=(e*60+r)*6e4;u.setTime(u.getTime()-(n[9]===`-`?-i:i))}return u}var Ye=n(`tag:yaml.org,2002:timestamp`,{implicit:!0,implicitFirstChars:[...`0123456789`],resolve:Je,checkPattern:qe,identify:e=>e instanceof Date,represent:e=>e.toISOString()}),Xe=r(`tag:yaml.org,2002:seq`,{create:()=>[],addItem:(e,t)=>{e.push(t)},identify:Array.isArray});function Ze(e){if(typeof e!=`object`||!e||Array.isArray(e))return!1;let t=Object.getPrototypeOf(e);return t===null||t===Object.prototype}function Qe(e,t){let n={};for(let r of t)e[r]!==void 0&&(n[r]=e[r]);return n}var $e=r(`tag:yaml.org,2002:omap`,{create:()=>({list:[],seen:new Set}),addItem:(e,t)=>{let n;if(t instanceof Map){if(t.size!==1)return`cannot resolve an ordered map item`;n=t.keys().next().value}else if(Ze(t)){let e=Object.keys(t);if(e.length!==1)return`cannot resolve an ordered map item`;n=e[0]}else return`cannot resolve an ordered map item`;return e.seen.has(n)?`duplicate key in ordered map`:(e.seen.add(n),e.list.push(t),``)},finalize:e=>e.list,identify:()=>!1}),et=r(`tag:yaml.org,2002:pairs`,{create:()=>[],addItem:(e,t)=>{if(t instanceof Map)return t.size===1?(e.push(t.entries().next().value),``):`cannot resolve a pairs item`;if(Object.prototype.toString.call(t)!==`[object Object]`)return`cannot resolve a pairs item`;let n=t,r=Object.keys(n);return r.length===1?(e.push([r[0],n[r[0]]]),``):`cannot resolve a pairs item`},identify:()=>!1}),tt=i(`tag:yaml.org,2002:map`,{create:()=>({}),identify:Ze,represent:e=>{let t=new Map;for(let n of Object.keys(e))t.set(n,e[n]);return t},addPair:(e,t,n)=>{if(typeof t==`object`&&t)return`object-based map does not support complex keys`;let r=String(t);return r===`__proto__`?Object.defineProperty(e,r,{value:n,enumerable:!0,configurable:!0,writable:!0}):e[r]=n,``},has:(e,t)=>typeof t==`object`&&t?!1:Object.prototype.hasOwnProperty.call(e,String(t)),keys:e=>Object.keys(e),get:(e,t)=>{let n=String(t);return Object.prototype.hasOwnProperty.call(e,n)?e[n]:null}}),nt=i(`tag:yaml.org,2002:set`,{create:()=>new Set,identify:e=>e instanceof Set,represent:e=>{let t=new Map;for(let n of e)t.set(n,null);return t},addPair:(e,t,n)=>n===null?(e.add(t),``):`cannot resolve a set item`,has:(e,t)=>e.has(t),keys:e=>e.keys(),get:()=>null});function g(e){"@babel/helpers - typeof";return g=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},g(e)}function rt(e,t){if(g(e)!=`object`||!e)return e;var n=e[Symbol.toPrimitive];if(n!==void 0){var r=n.call(e,t||`default`);if(g(r)!=`object`)return r;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(t===`string`?String:Number)(e)}function it(e){var t=rt(e,`string`);return g(t)==`symbol`?t:t+``}function _(e,t,n){return(t=it(t))in e?Object.defineProperty(e,t,{value:n,enumerable:!0,configurable:!0,writable:!0}):e[t]=n,e}function at(e,t){var n=Object.keys(e);if(Object.getOwnPropertySymbols){var r=Object.getOwnPropertySymbols(e);t&&(r=r.filter(function(t){return Object.getOwnPropertyDescriptor(e,t).enumerable})),n.push.apply(n,r)}return n}function v(e){for(var t=1;t<arguments.length;t++){var n=arguments[t]==null?{}:arguments[t];t%2?at(Object(n),!0).forEach(function(t){_(e,t,n[t])}):Object.getOwnPropertyDescriptors?Object.defineProperties(e,Object.getOwnPropertyDescriptors(n)):at(Object(n)).forEach(function(t){Object.defineProperty(e,t,Object.getOwnPropertyDescriptor(n,t))})}return e}function ot(){return{scalar:Object.create(null),sequence:Object.create(null),mapping:Object.create(null)}}function st(){return{scalar:[],sequence:[],mapping:[]}}function ct(e){let t=[];for(let n of e){let e=t.length;for(let r=0;r<t.length;r++){let i=t[r];if(i.nodeKind===n.nodeKind&&i.tagName===n.tagName&&i.matchByTagPrefix===n.matchByTagPrefix){e=r;break}}t[e]=n}return t}var y=class e{constructor(e){_(this,`tags`,void 0),_(this,`implicitScalarTags`,void 0),_(this,`implicitScalarByFirstChar`,void 0),_(this,`implicitScalarAnyFirstChar`,void 0),_(this,`defaultScalarTag`,void 0),_(this,`defaultSequenceTag`,void 0),_(this,`defaultMappingTag`,void 0),_(this,`exact`,void 0),_(this,`prefix`,void 0);let t=ct(e),n=[],r=ot(),i=st();for(let e of t){if(e.nodeKind===`scalar`&&e.implicit){if(e.matchByTagPrefix)throw Error(`Implicit scalar tags cannot match by tag prefix`);n.push(e)}switch(e.nodeKind){case`scalar`:e.matchByTagPrefix?i.scalar.push(e):r.scalar[e.tagName]=e;break;case`sequence`:e.matchByTagPrefix?i.sequence.push(e):r.sequence[e.tagName]=e;break;case`mapping`:e.matchByTagPrefix?i.mapping.push(e):r.mapping[e.tagName]=e}}let a=n.filter(e=>e.implicitFirstChars===null),o=new Set;for(let e of n)if(e.implicitFirstChars!==null)for(let t of e.implicitFirstChars)o.add(t);let s=new Map;for(let e of o)s.set(e,n.filter(t=>t.implicitFirstChars===null||t.implicitFirstChars.indexOf(e)!==-1));let c=r.scalar[`tag:yaml.org,2002:str`];if(!c)throw Error(`schema does not define the default scalar tag (tag:yaml.org,2002:str)`);this.tags=t,this.implicitScalarTags=n,this.implicitScalarByFirstChar=s,this.implicitScalarAnyFirstChar=a,this.defaultScalarTag=c,this.defaultSequenceTag=r.sequence[`tag:yaml.org,2002:seq`],this.defaultMappingTag=r.mapping[`tag:yaml.org,2002:map`],this.exact=r,this.prefix=i}lookupScalarTag(e){let t=this.exact.scalar[e];if(t)return t;for(let t of this.prefix.scalar)if(e.startsWith(t.tagName))return t}lookupSequenceTag(e){let t=this.exact.sequence[e];if(t)return t;for(let t of this.prefix.sequence)if(e.startsWith(t.tagName))return t}lookupMappingTag(e){let t=this.exact.mapping[e];if(t)return t;for(let t of this.prefix.mapping)if(e.startsWith(t.tagName))return t}resolveImplicitScalarTag(e){var n;let r=(n=this.implicitScalarByFirstChar.get(e.charAt(0)))==null?this.implicitScalarAnyFirstChar:n;for(let n of r){let r=n.resolve(e,!1,n.tagName);if(r!==t)return{value:r,tag:n}}let i=this.defaultScalarTag;return{value:i.resolve(e,!1,i.tagName),tag:i}}checkImplicitScalarTag(e){var t;let n=(t=this.implicitScalarByFirstChar.get(e.charAt(0)))==null?this.implicitScalarAnyFirstChar:t;for(let t of n)if(t.checkPattern(e))return t;return this.defaultScalarTag}withTags(...t){let n=[];for(let e of t)n=n.concat(e);return new e([...this.tags,...n])}},b=new y([a,Xe,tt]),lt=new y([...b.tags,c,ee,he,Me]),ut=new y([...b.tags,s,p,le,Ee]),dt=new y([...b.tags,u,re,be,Re,Ye,ze,Ue,$e,et,nt]),ft=dt.withTags(v(v({},be),{},{checkPattern:e=>be.checkPattern(e)||le.checkPattern(e)}),v(v({},Re),{},{checkPattern:e=>Re.checkPattern(e)||Ee.checkPattern(e)})),pt=i(`tag:yaml.org,2002:map`,{create:()=>new Map,addPair:(e,t,n)=>(e.set(t,n),``),has:(e,t)=>e.has(t),keys:e=>e.keys(),get:(e,t)=>e.get(t),identify:e=>e instanceof Map||Ze(e),represent:e=>{if(e instanceof Map)return e;let t=new Map,n=e;for(let e of Object.keys(n))t.set(e,n[e]);return t}}),mt=20,ht=256;function gt(e){if(Array.isArray(e)){let t=``;for(let n=0;n<e.length;n++){if(n===mt||t.length===ht)return t+`...`;let r=e[n];if(Array.isArray(r))return null;n>0&&(t+=`,`);let i=ht-t.length;if(r==null)r=``;else if(typeof r==`object`){let e=Object.prototype.toString.call(r);e===`[object Object]`?r=`[object Object]`:e===`[object Uint8Array]`&&(r=`[Binary]`)}let a=String(r);if(a.length>i)return t+a.slice(0,i)+`...`;t+=a}return t}if(typeof e==`object`&&e){let t=Object.prototype.toString.call(e);if(t===`[object Object]`)return`[object Object]`;if(t===`[object Uint8Array]`)return null}return String(e)}var _t=i(`tag:yaml.org,2002:map`,{create:()=>({}),identify:Ze,represent:e=>{let t=new Map;for(let n of Object.keys(e))t.set(n,e[n]);return t},addPair:(e,t,n)=>{let r=gt(t);return r===null?Array.isArray(t)?`nested arrays are not supported inside keys`:`binary keys are not supported`:(r===`__proto__`?Object.defineProperty(e,r,{value:n,enumerable:!0,configurable:!0,writable:!0}):e[r]=n,``)},has:(e,t)=>{let n=gt(t);return n!==null&&Object.prototype.hasOwnProperty.call(e,n)},keys:e=>Object.keys(e),get:(e,t)=>{let n=String(t);return Object.prototype.hasOwnProperty.call(e,n)?e[n]:null}}),vt={maxLength:79,indent:1,linesBefore:3,linesAfter:2};function yt(e,t,n,r,i){let a=``,o=``,s=Math.floor(i/2)-1;return r-t>s&&(a=` ... `,t=r-s+a.length),n-r>s&&(o=` ...`,n=r+s-o.length),{str:a+e.slice(t,n).replace(/\t/g,`→`)+o,pos:r-t+a.length}}function bt(e,t){return` `.repeat(Math.max(t-e.length,0))+e}function xt(e,t){if(!e.buffer)return null;let n=v(v({},vt),t),r=/\r?\n|\r|\0/g,i=[0],a=[],o,s=-1;for(;o=r.exec(e.buffer);)a.push(o.index),i.push(o.index+o[0].length),e.position<=o.index&&s<0&&(s=i.length-2);s<0&&(s=i.length-1);let c=``,l=Math.min(e.line+n.linesAfter,a.length).toString().length,u=n.maxLength-(n.indent+l+3);for(let t=1;t<=n.linesBefore&&!(s-t<0);t++){let r=yt(e.buffer,i[s-t],a[s-t],e.position-(i[s]-i[s-t]),u);c=`${` `.repeat(n.indent)}${bt((e.line-t+1).toString(),l)} | ${r.str}\n${c}`}let d=yt(e.buffer,i[s],a[s],e.position,u);c+=`${` `.repeat(n.indent)}${bt((e.line+1).toString(),l)} | ${d.str}\n`,c+=`${`-`.repeat(n.indent+l+3+d.pos)}^\n`;for(let t=1;t<=n.linesAfter&&!(s+t>=a.length);t++){let r=yt(e.buffer,i[s+t],a[s+t],e.position-(i[s]-i[s+t]),u);c+=`${` `.repeat(n.indent)}${bt((e.line+t+1).toString(),l)} | ${r.str}\n`}return c.replace(/\n$/,``)}function St(e,t){let n=``;return e.mark?(e.mark.name&&(n+=`in "${e.mark.name}" `),n+=`(${e.mark.line+1}:${e.mark.column+1})`,!t&&e.mark.snippet&&(n+=`\n\n${e.mark.snippet}`),`${e.reason} ${n}`):e.reason}var x=class e extends Error{constructor(e,t){super(),_(this,`reason`,void 0),_(this,`mark`,void 0),this.name=`YAMLException`,this.reason=e,this.mark=t,this.message=St(this,!1),Error.captureStackTrace&&Error.captureStackTrace(this,this.constructor)}toString(e){return`${this.name}: ${St(this,e)}`}static throwAt(t,n,r,i=``){let a=0,o=0;for(let e=0;e<n;e++){let n=t.charCodeAt(e);n===10?(a++,o=e+1):n===13&&(a++,t.charCodeAt(e+1)===10&&e++,o=e+1)}let s={name:i,buffer:t,position:n,line:a,column:n-o};throw s.snippet=xt(s),new e(r,s)}},S={DOCUMENT:1,SEQUENCE:2,MAPPING:3,SCALAR:4,ALIAS:5,POP:6},C={PLAIN:1,SINGLE_QUOTED:2,DOUBLE_QUOTED:3,LITERAL_BLOCK:4,FOLDED_BLOCK:5},w={BLOCK:1,FLOW:2},T={CLIP:1,STRIP:2,KEEP:3},Ct=-1;function wt(e){switch(e){case 48:return`\0`;case 97:return`\x07`;case 98:return`\b`;case 116:return`	`;case 9:return`	`;case 110:return`
+`;case 118:return`\v`;case 102:return`\f`;case 114:return`\r`;case 101:return`\x1B`;case 32:return` `;case 34:return`"`;case 47:return`/`;case 92:return`\\`;case 78:return``;case 95:return`\xA0`;case 76:return`\u2028`;case 80:return`\u2029`;default:return``}}var Tt=Array(256),Et=Array(256);for(let e=0;e<256;e++)Tt[e]=+!!wt(e),Et[e]=wt(e);function Dt(e){return e<=65535?String.fromCharCode(e):String.fromCharCode((e-65536>>10)+55296,(e-65536&1023)+56320)}function Ot(e){return e>=48&&e<=57?e-48:(e|32)-97+10}function kt(e){return e===120?2:e===117?4:8}function At(e,t,n){let r=0;for(;t<n;){let n=e.charCodeAt(t);if(n===10)r++,t++;else if(n===13)r++,t++,e.charCodeAt(t)===10&&t++;else if(n===32||n===9)t++;else break}return{position:t,breaks:r}}function jt(e){return e===1?` `:`
+`.repeat(e-1)}function Mt(e,t,n){let r=``,i=t,a=t,o=t;for(;i<n;){let t=e.charCodeAt(i);if(t===10||t===13){r+=e.slice(a,o);let t=At(e,i,n);r+=jt(t.breaks),i=a=o=t.position}else i++,t!==32&&t!==9&&(o=i)}return r+e.slice(a,o)}function Nt(e,t,n){let r=``,i=t,a=t,o=t;for(;i<n;){let t=e.charCodeAt(i);if(t===39)r+=e.slice(a,i)+`'`,i+=2,a=o=i;else if(t===10||t===13){r+=e.slice(a,o);let t=At(e,i,n);r+=jt(t.breaks),i=a=o=t.position}else i++,t!==32&&t!==9&&(o=i)}return r+e.slice(a,n)}function Pt(e,t,n){let r=``,i=t,a=t,o=t;for(;i<n;){let t=e.charCodeAt(i);if(t===92){r+=e.slice(a,i),i++;let t=e.charCodeAt(i);if(t===10||t===13)i=At(e,i,n).position;else if(t<256&&Tt[t])r+=Et[t],i++;else{let n=kt(t),a=0;for(;n>0;n--){i++;let t=Ot(e.charCodeAt(i));a=(a<<4)+t}r+=Dt(a),i++}a=o=i}else if(t===10||t===13){r+=e.slice(a,o);let t=At(e,i,n);r+=jt(t.breaks),i=a=o=t.position}else i++,t!==32&&t!==9&&(o=i)}return r+e.slice(a,n)}function Ft(e,t,n,r,i,a){let o=r<0?0:r,s=e.slice(t,n).replace(/\r\n?/g,`
+`),c=s===``?[]:(s.endsWith(`
+`)?s.slice(0,-1):s).split(`
+`),l=``,u=!1,d=0,f=!1;for(let e of c){let t=0;for(;t<o&&e.charCodeAt(t)===32;)t++;if(r<0||t>=e.length){d++;continue}let n=e.slice(o),i=n.charCodeAt(0);a?i===32||i===9?(f=!0,l+=`
+`.repeat(u?1+d:d)):f?(f=!1,l+=`
+`.repeat(d+1)):d===0?u&&(l+=` `):l+=`
+`.repeat(d):l+=`
+`.repeat(u?1+d:d),l+=n,u=!0,d=0}return i===T.KEEP?l+=`
+`.repeat(u?1+d:d):i!==T.STRIP&&u&&(l+=`
+`),l}function It(e,t){if(t.valueStart===Ct)return``;let{valueStart:n,valueEnd:r}=t;if(t.fast)return e.slice(n,r);switch(t.style){case C.SINGLE_QUOTED:return Nt(e,n,r);case C.DOUBLE_QUOTED:return Pt(e,n,r);case C.LITERAL_BLOCK:return Ft(e,n,r,t.indent,t.chomping,!1);case C.FOLDED_BLOCK:return Ft(e,n,r,t.indent,t.chomping,!0);default:return Mt(e,n,r)}}var Lt=Object.assign(Object.create(null),{"!":`!`,"!!":`tag:yaml.org,2002:`}),Rt=`-#;/?:@&=+$_.~*'()`,zt=Rt+`!,[]`,Bt=`0123456789ABCDEF`;function E(e){return`%`+Bt[e>>4]+Bt[e&15]}function Vt(e,t){let n=t?Rt:zt,r=``;for(let t=0;t<e.length;t++){let i=e.charCodeAt(t);i>=48&&i<=57||i>=65&&i<=90||i>=97&&i<=122||n.includes(e[t])?r+=e[t]:(i>=55296&&i<=56319&&(i=65536+((i&1023)<<10)+(e.charCodeAt(++t)&1023)),r+=i<128?E(i):i<2048?E(192|i>>6)+E(128|i&63):i<65536?E(224|i>>12)+E(128|i>>6&63)+E(128|i&63):E(240|i>>18)+E(128|i>>12&63)+E(128|i>>6&63)+E(128|i&63))}return r}function Ht(e){let t=``,n=0;for(;n<e.length;){if(e.charCodeAt(n)!==37){t+=e[n++];continue}let r=parseInt(e.slice(n+1,n+3),16);if(n+=3,r>=192){let t=r<224?1:r<240?2:3;for(r&=(1<<6-t)-1;t-->0;)r=r<<6|parseInt(e.slice(n+1,n+3),16)&63,n+=3}r<65536?t+=String.fromCharCode(r):(r-=65536,t+=String.fromCharCode(55296|r>>10,56320|r&1023))}return t}function Ut(e,t){var n,r;if(e.startsWith(`!<`)&&e.endsWith(`>`))return Ht(e.slice(2,-1));let i=e.indexOf(`!`,1),a=i===-1?`!`:e.slice(0,i+1);return Ht((n=(r=t==null?void 0:t[a])==null?Lt[a]:r)==null?a:n)+Ht(e.slice(a.length))}function Wt(e){let t=e;return t.charCodeAt(0)===33?(t=t.slice(1),`!${Vt(t,!0)}`):t.slice(0,18)===`tag:yaml.org,2002:`?`!!${Vt(t.slice(18),!0)}`:`!<${Vt(t,!1)}>`}var D=-1,Gt=`tag:yaml.org,2002:merge`,Kt={filename:``,schema:ut,json:!1,maxTotalMergeKeys:1e4,maxAliases:-1};function qt(e){return`tagStart`in e&&e.tagStart!==D?e.tagStart:`anchorStart`in e&&e.anchorStart!==D?e.anchorStart:`valueStart`in e&&e.valueStart!==D?e.valueStart:`start`in e?e.start:0}function O(e,t){x.throwAt(e.source,e.position,t,e.filename)}function Jt(e,t,n,r){try{return n.finalize(r)}catch(n){if(n instanceof x)throw n;x.throwAt(e.source,t,n instanceof Error?n.message:String(n),e.filename)}}function Yt(e,n){let r=It(e.source,n),i=n.tagStart===D?``:e.source.slice(n.tagStart,n.tagEnd),a=e.schema.defaultScalarTag;if(i!==``){var o;if(i===`!`)return{value:r,tag:a};let n=Ut(i,e.tagHandlers),s=e.schema.lookupScalarTag(n);if(s){let i=s.resolve(r,!0,n);return i===t&&O(e,`cannot resolve a node with !<${n}> explicit tag`),{value:i,tag:s}}let c=(o=e.schema.lookupMappingTag(n))==null?e.schema.lookupSequenceTag(n):o;if(c){r!==``&&O(e,`cannot resolve a node with !<${n}> explicit tag`);let t=c.create(n);return{value:c.carrierIsResult?t:Jt(e,e.position,c,t),tag:c}}O(e,`unknown scalar tag !<${n}>`)}return n.style===C.PLAIN?e.schema.resolveImplicitScalarTag(r):{value:a.resolve(r,!1,a.tagName),tag:a}}function Xt(e,t,n){let r=t.tagStart===D?``:e.source.slice(t.tagStart,t.tagEnd);return r===``||r===`!`?n:Ut(r,e.tagHandlers)}function Zt(e){return e.nodeKind===`mapping`}function Qt(e){e.totalMergeKeys++,e.maxTotalMergeKeys!==-1&&e.totalMergeKeys>e.maxTotalMergeKeys&&O(e,`merge keys exceeded maxTotalMergeKeys (${e.maxTotalMergeKeys})`)}function $t(e,t,n,r){Qt(e);for(let i of r.keys(n)){if(Qt(e),t.tag.has(t.value,i))continue;let a=t.tag.addPair(t.value,i,r.get(n,i));a&&O(e,a),t.overridable!=null||(t.overridable=new Set),t.overridable.add(i)}}function en(e,t,n,r){if(e.position=t.keyPosition,Zt(r))$t(e,t,n,r);else if(r.nodeKind===`sequence`&&Array.isArray(n)){n.length>100&&O(e,`abnormal merge sequence size`);for(let r of n){let n=e.nodeTags.get(r);n||O(e,`cannot merge mappings; the provided source object is unacceptable`),$t(e,t,r,n)}}else O(e,`cannot merge mappings; the provided source object is unacceptable`)}function tn(e,t,n,r,i){var a,o;if(e.position=t.keyPosition,t.keyIsMerge){en(e,t,r,i);return}!e.json&&t.tag.has(t.value,n)&&!((a=t.overridable)!=null&&a.has(n))&&O(e,`duplicated mapping key`);let s=t.tag.addPair(t.value,n,r);s&&O(e,s),(o=t.overridable)==null||o.delete(n)}function nn(e,t,n){let r=e.frames[e.frames.length-1];if(r.kind===`document`)r.value=t,r.hasValue=!0;else if(r.kind===`sequence`){Zt(n)&&e.nodeTags.set(t,n);let i=r.tag.addItem(r.value,t,r.index++);i&&O(e,i)}else if(r.hasKey){let i=r.key;r.key=void 0,r.hasKey=!1,tn(e,r,i,t,n)}else r.key=t,r.keyPosition=e.position,r.hasKey=!0,r.keyIsMerge=n.tagName===Gt}function rn(e,t,n,r,i){if(t.anchorStart!==D){let a={value:n,tag:r,isValueFinal:i};return e.anchors.set(e.source.slice(t.anchorStart,t.anchorEnd),a),a}return null}function an(e,t){let n=v(v(v({},Kt),t),{},{events:e,documents:[],eventIndex:0,position:0,frames:[],anchors:new Map,nodeTags:new Map,tagHandlers:Object.create(null),totalMergeKeys:0,aliasCount:0});for(;n.eventIndex<n.events.length;){let e=n.events[n.eventIndex++];switch(n.position=qt(e),e.type){case S.DOCUMENT:n.anchors=new Map,n.nodeTags=new Map,n.aliasCount=0,n.tagHandlers=Object.create(null);for(let t of e.directives)t.kind===`tag`&&(n.tagHandlers[t.handle]=t.prefix);n.frames.push({kind:`document`,position:n.position,value:void 0,hasValue:!1});break;case S.SCALAR:{let{value:t,tag:r}=Yt(n,e);rn(n,e,t,r,!0),nn(n,t,r);break}case S.SEQUENCE:{let t=Xt(n,e,`tag:yaml.org,2002:seq`),r=n.schema.lookupSequenceTag(t);r||O(n,`unknown sequence tag !<${t}>`);let i=r.create(t),a=rn(n,e,i,r,r.carrierIsResult);n.frames.push({kind:`sequence`,position:n.position,value:i,tag:r,anchor:a,index:0});break}case S.MAPPING:{let t=Xt(n,e,`tag:yaml.org,2002:map`),r=n.schema.lookupMappingTag(t);r||O(n,`unknown mapping tag !<${t}>`);let i=r.create(t),a=rn(n,e,i,r,r.carrierIsResult);n.frames.push({kind:`mapping`,position:n.position,value:i,tag:r,anchor:a,key:void 0,keyPosition:n.position,hasKey:!1,keyIsMerge:!1,overridable:null});break}case S.ALIAS:{n.maxAliases!==-1&&++n.aliasCount>n.maxAliases&&O(n,`aliases exceeded maxAliases (${n.maxAliases})`);let t=n.source.slice(e.anchorStart,e.anchorEnd),r=n.anchors.get(t);r||O(n,`unidentified alias "${t}"`),r.isValueFinal||O(n,`recursive alias "${t}" is not supported for tag ${r.tag.tagName} because it uses finalize()`),nn(n,r.value,r.tag);break}case S.POP:{let e=n.frames.pop();if(e.kind===`mapping`&&e.hasKey&&(n.position=e.keyPosition,O(n,`incomplete mapping pair in event stream`)),e.kind===`document`)n.documents.push(e.value);else{let t=e.tag.carrierIsResult?e.value:Jt(n,e.position,e.tag,e.value);e.anchor&&(e.anchor.value=t,e.anchor.isValueFinal=!0),nn(n,t,e.tag)}break}}}return n.documents}var k=-1,on=Object.prototype.hasOwnProperty,A=1,sn=2,cn=3,ln=4,un=/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x84\x86-\x9F\uFFFE\uFFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF]/,dn=/[,\[\]{}]/,fn=/^(?:!|!!|![0-9A-Za-z-]+!)$/,pn=String.raw`(?:%[0-9A-Fa-f]{2}|[0-9A-Za-z\-#;/?:@&=+$,_.!~*'()\[\]])`,mn=String.raw`(?:%[0-9A-Fa-f]{2}|[0-9A-Za-z\-#;/?:@&=+$.~*'()_])`,hn=RegExp(`^(?:${pn})*$`),gn=RegExp(`^(?:${mn})+$`),_n=RegExp(`^(?:!(?:${pn})*|${mn}(?:${pn})*)$`),vn={filename:``,maxDepth:100};function yn(e,t,n){e.events.push({type:S.DOCUMENT,explicitStart:t,explicitEnd:n,directives:e.directives})}function bn(e,t,n,r,i,a,o){e.events.push({type:S.SEQUENCE,start:t,anchorStart:n,anchorEnd:r,tagStart:i,tagEnd:a,style:o})}function xn(e,t,n,r,i,a,o){e.events.push({type:S.MAPPING,start:t,anchorStart:n,anchorEnd:r,tagStart:i,tagEnd:a,style:o})}function Sn(e,t){e.events.splice(t.eventsLength,0,{type:S.MAPPING,start:t.position,anchorStart:k,anchorEnd:k,tagStart:k,tagEnd:k,style:w.FLOW})}function j(e,t,n,r,i,a,o,s,c=T.CLIP,l=-1,u=!1){e.events.push({type:S.SCALAR,valueStart:t,valueEnd:n,anchorStart:r,anchorEnd:i,tagStart:a,tagEnd:o,style:s,chomping:c,indent:l,fast:u})}function Cn(e,t,n){e.events.push({type:S.ALIAS,anchorStart:t,anchorEnd:n})}function M(e){e.events.push({type:S.POP})}function N(e){j(e,k,k,k,k,k,k,C.PLAIN)}function wn(){return{anchorStart:k,anchorEnd:k,tagStart:k,tagEnd:k}}function P(e){return{position:e.position,line:e.line,lineStart:e.lineStart,lineIndent:e.lineIndent,firstTabInLine:e.firstTabInLine,eventsLength:e.events.length}}function F(e,t){e.position=t.position,e.line=t.line,e.lineStart=t.lineStart,e.lineIndent=t.lineIndent,e.firstTabInLine=t.firstTabInLine,e.events.length=t.eventsLength}function I(e,t){x.throwAt(e.input.slice(0,e.length),e.position,t,e.filename)}function L(e){return e===10||e===13}function R(e){return e===9||e===32}function z(e){return R(e)||L(e)}function B(e){return e===0||z(e)}function V(e){return e===44||e===91||e===93||e===123||e===125}function Tn(e){return e>=48&&e<=57?e-48:-1}function En(e){if(e>=48&&e<=57)return e-48;let t=e|32;return t>=97&&t<=102?t-97+10:-1}function Dn(e){return e===120?2:e===117?4:e===85?8:0}function On(e){return e===48||e===97||e===98||e===116||e===9||e===110||e===118||e===102||e===114||e===101||e===32||e===34||e===47||e===92||e===78||e===95||e===76||e===80}function kn(e){e.input.charCodeAt(e.position)===10?e.position++:(e.position++,e.input.charCodeAt(e.position)===10&&e.position++),e.line++,e.lineStart=e.position,e.lineIndent=0,e.firstTabInLine=-1}function H(e,t){let n=0,r=e.input.charCodeAt(e.position),i=e.position===e.lineStart||z(e.input.charCodeAt(e.position-1));for(;r!==0;){for(;R(r);)i=!0,r===9&&e.firstTabInLine===-1&&(e.firstTabInLine=e.position),r=e.input.charCodeAt(++e.position);if(t&&i&&r===35)do r=e.input.charCodeAt(++e.position);while(!L(r)&&r!==0);if(!L(r))break;for(kn(e),n++,i=!0,r=e.input.charCodeAt(e.position);r===32;)e.lineIndent++,r=e.input.charCodeAt(++e.position)}return n}function U(e,t=e.position){let n=e.input.charCodeAt(t);if((n===45||n===46)&&n===e.input.charCodeAt(t+1)&&n===e.input.charCodeAt(t+2)){let n=e.input.charCodeAt(t+3);return n===0||z(n)}return!1}function An(e){e.position===e.lineStart&&e.input.charCodeAt(e.position)===65279&&(e.position++,e.lineStart=e.position)}function jn(e){if(e.position!==e.lineStart)return!1;if(U(e))return!0;if(e.input.charCodeAt(e.position)!==65279)return!1;let t=P(e);An(e),H(e,!0);let n=e.input.charCodeAt(e.position),r=e.position===e.lineStart&&(n===37||n===45&&U(e));return F(e,t),r}function Mn(e){let t=e.input.charCodeAt(e.position);for(;t!==0&&!L(t);)t=e.input.charCodeAt(++e.position)}function Nn(e,t,n){let r=un.exec(e.input.slice(t,n));r!==null&&(e.position=t+r.index+r[0].length-1,I(e,`the stream contains non-printable characters`))}function Pn(e,t,n){if(e.input.charCodeAt(e.position)!==33)return!1;t.tagStart!==k&&I(e,`duplication of a tag property`);let r=e.position,i=!1,a=!1,o=`!`,s=e.input.charCodeAt(++e.position);s===60?(i=!0,s=e.input.charCodeAt(++e.position)):s===33&&(a=!0,o=`!!`,s=e.input.charCodeAt(++e.position));let c=e.position,l;if(i){for(;s!==0&&s!==62;)s=e.input.charCodeAt(++e.position);s!==62&&I(e,`unexpected end of the stream within a verbatim tag`),l=e.input.slice(c,e.position),e.position++}else{for(;s!==0&&!z(s)&&!(n&&V(s));)s===33&&(a?I(e,`tag suffix cannot contain exclamation marks`):(o=e.input.slice(c-1,e.position+1),fn.test(o)||I(e,`named tag handle cannot contain such characters`),a=!0,c=e.position+1)),s=e.input.charCodeAt(++e.position);l=e.input.slice(c,e.position),dn.test(l)&&I(e,`tag suffix cannot contain flow indicator characters`)}return l&&!(i?hn.test(l):gn.test(l))&&I(e,`tag name cannot contain such characters: ${l}`),!i&&o!==`!`&&o!==`!!`&&!on.call(e.tagHandlers,o)&&I(e,`undeclared tag handle "${o}"`),t.tagStart=r,t.tagEnd=e.position,!0}function Fn(e,t){if(e.input.charCodeAt(e.position)!==38)return!1;t.anchorStart!==k&&I(e,`duplication of an anchor property`),e.position++;let n=e.position;for(;e.input.charCodeAt(e.position)!==0&&!z(e.input.charCodeAt(e.position))&&!V(e.input.charCodeAt(e.position));)e.position++;return e.position===n&&I(e,`name of an anchor node must contain at least one character`),t.anchorStart=n,t.anchorEnd=e.position,!0}function In(e,t){if(e.input.charCodeAt(e.position)!==42)return!1;(t.anchorStart!==k||t.tagStart!==k)&&I(e,`alias node should not have any properties`),e.position++;let n=e.position;for(;e.input.charCodeAt(e.position)!==0&&!z(e.input.charCodeAt(e.position))&&!V(e.input.charCodeAt(e.position));)e.position++;return e.position===n&&I(e,`name of an alias node must contain at least one character`),Cn(e,n,e.position),!0}function Ln(e,t){H(e,!1),e.lineIndent<t&&I(e,`deficient indentation`)}function Rn(e,t,n){if(e.input.charCodeAt(e.position)!==39)return!1;e.position++;let r=e.position,i=!0;for(;e.input.charCodeAt(e.position)!==0;){let a=e.input.charCodeAt(e.position);if(a===39){if(e.input.charCodeAt(e.position+1)===39){i=!1,e.position+=2;continue}let t=e.position;return e.position++,j(e,r,t,n.anchorStart,n.anchorEnd,n.tagStart,n.tagEnd,C.SINGLE_QUOTED,T.CLIP,-1,i),!0}L(a)?(i=!1,Ln(e,t)):e.position===e.lineStart&&U(e)?I(e,`unexpected end of the document within a single quoted scalar`):a!==9&&a<32?I(e,`expected valid JSON character`):e.position++}I(e,`unexpected end of the stream within a single quoted scalar`)}function zn(e,t,n){if(e.input.charCodeAt(e.position)!==34)return!1;e.position++;let r=e.position,i=!0;for(;e.input.charCodeAt(e.position)!==0;){let a=e.input.charCodeAt(e.position);if(a===34){let t=e.position;return e.position++,j(e,r,t,n.anchorStart,n.anchorEnd,n.tagStart,n.tagEnd,C.DOUBLE_QUOTED,T.CLIP,-1,i),!0}if(a===92){i=!1;let n=e.input.charCodeAt(++e.position);if(L(n))Ln(e,t);else if(On(n))e.position++;else{let t=Dn(n);for(t===0&&I(e,`unknown escape sequence`);t-->0;)e.position++,En(e.input.charCodeAt(e.position))<0&&I(e,`expected hexadecimal character`);e.position++}}else L(a)?(i=!1,Ln(e,t)):e.position===e.lineStart&&U(e)?I(e,`unexpected end of the document within a double quoted scalar`):a!==9&&a<32?I(e,`expected valid JSON character`):e.position++}I(e,`unexpected end of the stream within a double quoted scalar`)}function Bn(e,t,n){let r=e.input.charCodeAt(e.position),i=T.CLIP,a=-1,o=!1;if(r!==124&&r!==62)return!1;let s=r===124?C.LITERAL_BLOCK:C.FOLDED_BLOCK;for(e.position++;e.input.charCodeAt(e.position)!==0;){let n=e.input.charCodeAt(e.position),r=Tn(n);if(n===43||n===45)i!==T.CLIP&&I(e,`repeat of a chomping mode identifier`),i=n===43?T.KEEP:T.STRIP,e.position++;else if(r>=0)r===0&&I(e,`bad explicit indentation width of a block scalar; it cannot be less than one`),o&&I(e,`repeat of an indentation width identifier`),a=t+r-1,o=!0,e.position++;else break}let c=!1;for(;R(e.input.charCodeAt(e.position));)c=!0,e.position++;c&&e.input.charCodeAt(e.position)===35&&Mn(e),L(e.input.charCodeAt(e.position))?kn(e):e.input.charCodeAt(e.position)!==0&&I(e,`a line break is expected`);let l=o?a:-1,u=0,d=e.position,f=e.position;for(;e.input.charCodeAt(e.position)!==0;){let n=e.position,r=0;for(;e.input.charCodeAt(n+r)===32;)r++;let i=e.input.charCodeAt(n+r);if(i===0){l>=0?r>l&&(f=n+r):r>0&&(f=n+r);break}if(jn(e))break;if(!o&&l===-1&&L(i)&&(u=Math.max(u,r)),!o&&l===-1&&!L(i)&&(i===9&&r<t&&(e.position=n+r,I(e,`tab characters must not be used in indentation`)),r>=t&&r<u&&(e.position=n+r,I(e,`bad indentation of a mapping entry`))),l===-1&&i!==0&&!L(i)&&r<t){e.lineIndent=r,e.position=n+r;break}!o&&i!==0&&!L(i)&&l===-1&&(l=r);let a=l===-1?t+1:l;if(i!==0&&!L(i)&&r<a){e.lineIndent=r,e.position=n+r;break}Mn(e),f=e.position,L(e.input.charCodeAt(e.position))&&(kn(e),f=e.position)}return Nn(e,d,f),j(e,d,f,n.anchorStart,n.anchorEnd,n.tagStart,n.tagEnd,s,i,l),!0}function Vn(e,t){let n=e.input.charCodeAt(e.position),r=t===A;if(n===0||z(n)||n===35||n===38||n===42||n===33||n===124||n===62||n===39||n===34||n===37||n===64||n===96||V(n))return!1;if(n===63||n===45){let t=e.input.charCodeAt(e.position+1);if(B(t)||r&&V(t))return!1}return!0}function Hn(e,t,n,r){if(!Vn(e,n))return!1;let i=e.position,a=e.position,o=e.input.charCodeAt(e.position),s=n===A,c=!1;for(;o!==0&&!jn(e);){if(o===58){let t=e.input.charCodeAt(e.position+1);if(B(t)||s&&V(t))break}else if(o===35){if(z(e.input.charCodeAt(e.position-1)))break}else if(s&&V(o))break;else if(L(o)){let n=e.position,r=e.line,i=e.lineStart,a=e.lineIndent;if(H(e,!1),e.lineIndent>=t){c=!0,o=e.input.charCodeAt(e.position);continue}e.position=n,e.line=r,e.lineStart=i,e.lineIndent=a;break}R(o)||(a=e.position+1),o=e.input.charCodeAt(++e.position)}return a!==i&&(Nn(e,i,a),j(e,i,a,r.anchorStart,r.anchorEnd,r.tagStart,r.tagEnd,C.PLAIN,T.CLIP,-1,!c),!0)}function W(e,t){let n=e.line;H(e,!0),(e.line>n&&e.lineIndent<t||e.firstTabInLine!==-1&&e.lineIndent<t)&&I(e,`deficient indentation`)}function Un(e,t,n){let r=e.input.charCodeAt(e.position),i=r===123,a=e.position,o=!0;if(r!==91&&r!==123)return!1;let s=i?125:93;for(i?xn(e,a,n.anchorStart,n.anchorEnd,n.tagStart,n.tagEnd,w.FLOW):bn(e,a,n.anchorStart,n.anchorEnd,n.tagStart,n.tagEnd,w.FLOW),e.position++;e.input.charCodeAt(e.position)!==0;){W(e,t);let n=e.input.charCodeAt(e.position);if(n===s)return e.position++,M(e),!0;o?n===44&&I(e,`expected the node content, but found ','`):I(e,`missed comma between flow collection entries`);let r=!1,a=!1;n===63&&z(e.input.charCodeAt(e.position+1))&&(r=a=!0,e.position+=1,W(e,t));let c=e.line,l=P(e),u=G(e,t,A,!1,!0);W(e,t),n=e.input.charCodeAt(e.position),(i||a||e.line===c)&&n===58?(r=!0,e.position++,W(e,t),i||Sn(e,l),u||N(e),G(e,t,A,!1,!0)||N(e),W(e,t),i||M(e)):i&&r?(u||N(e),N(e)):i?N(e):r&&(Sn(e,l),u||N(e),N(e),M(e)),n=e.input.charCodeAt(e.position),n===44?(o=!0,e.position++):o=!1}I(e,`unexpected end of the stream within a flow collection`)}function Wn(e,t,n){if(e.firstTabInLine!==-1||e.input.charCodeAt(e.position)!==45||!B(e.input.charCodeAt(e.position+1)))return!1;for(bn(e,e.position,n.anchorStart,n.anchorEnd,n.tagStart,n.tagEnd,w.BLOCK);e.input.charCodeAt(e.position)===45&&B(e.input.charCodeAt(e.position+1));){e.firstTabInLine!==-1&&(e.position=e.firstTabInLine,I(e,`tab characters must not be used in indentation`));let n=e.line;e.position++;let r=H(e,!0)>0;if(e.firstTabInLine!==-1&&e.input.charCodeAt(e.position)===45&&B(e.input.charCodeAt(e.position+1))&&I(e,`bad indentation of a sequence entry`),r&&e.lineIndent<=t?N(e):G(e,t,cn,!1,!0),H(e,!0),e.lineIndent<t||e.position>=e.length)break;e.lineIndent>t&&I(e,`bad indentation of a sequence entry`),e.line===n&&e.input.charCodeAt(e.position)===45&&B(e.input.charCodeAt(e.position+1))&&I(e,`bad indentation of a sequence entry`)}return M(e),!0}function Gn(e,t,n,r){let i=!1,a=!1,o=!1,s=!1;if(e.firstTabInLine!==-1)return!1;let c=e.input.charCodeAt(e.position);for(;c!==0;){!i&&e.firstTabInLine!==-1&&(e.position=e.firstTabInLine,I(e,`tab characters must not be used in indentation`));let l=e.input.charCodeAt(e.position+1),u=e.line;if((c===63||c===58)&&B(l))o||(xn(e,e.position,r.anchorStart,r.anchorEnd,r.tagStart,r.tagEnd,w.BLOCK),o=!0),c===63?(i&&N(e),a=!0,i=!0):(i||(N(e),a=!0),i=!1),e.position+=1,s=!0;else{i&&(N(e),i=!1);let t=P(e);if(!G(e,n,sn,!1,!0))break;if(e.line===u){for(c=e.input.charCodeAt(e.position);R(c);)c=e.input.charCodeAt(++e.position);if(c===58)c=e.input.charCodeAt(++e.position),B(c)||I(e,`a whitespace character is expected after the key-value separator within a block mapping`),o||(e.events.splice(t.eventsLength,0,{type:S.MAPPING,start:t.position,anchorStart:r.anchorStart,anchorEnd:r.anchorEnd,tagStart:r.tagStart,tagEnd:r.tagEnd,style:w.BLOCK}),o=!0),a=!0,i=!1,s=!1;else if(a)I(e,`expected ':' after a mapping key`);else return r.anchorStart!==k||r.tagStart!==k?(F(e,t),!1):!0}else if(a)I(e,`can not read a block mapping entry; a multiline key may not be an implicit key`);else return r.anchorStart!==k||r.tagStart!==k?(F(e,t),!1):!0}if(G(e,t,ln,!0,s)&&(s=!1),i||s&&(N(e),s=!1),H(e,!0),c=e.input.charCodeAt(e.position),(e.line===u||e.lineIndent>t)&&c!==0)I(e,`bad indentation of a mapping entry`);else if(e.lineIndent<t)break}return a?(i&&N(e),o&&M(e),!0):!1}function G(e,t,n,r,i,a=!0){e.depth>=e.maxDepth&&I(e,`nesting exceeded maxDepth (${e.maxDepth})`),e.depth++;let o=1,s=!1,c=!1,l=null,u=wn(),d=n===ln||n===cn,f=d,p=d;if(r&&H(e,!0)&&(s=!0,o=e.lineIndent>t?1:e.lineIndent===t?0:-1),o===1)for(;;){let r=e.input.charCodeAt(e.position);if(r!==33&&r!==38||s&&o!==1)break;if(s&&p&&(u.tagStart!==k||u.anchorStart!==k)){var m;let n=P(e),r=t+1;if(Gn(e,e.position-e.lineStart,r,u)&&((m=e.events[n.eventsLength])==null?void 0:m.type)===S.MAPPING)return e.depth--,!0;F(e,n)}if(s&&(r===33&&u.tagStart!==k||r===38&&u.anchorStart!==k))break;let i=P(e);if(!Pn(e,u,n===A)&&!Fn(e,u))break;l===null&&(l=i),H(e,!0)?(s=!0,f=p,o=e.lineIndent>t?1:e.lineIndent===t?0:-1):f=!1}if(f&&(f=s||i),o===1||n===ln){let r=n===A||n===sn?t:t+1,i=e.position-e.lineStart;if(o===1){if(f&&(Wn(e,i,u)||Gn(e,i,r,u))||Un(e,r,u))c=!0;else{let t=e.input.charCodeAt(e.position);if(l!==null&&a&&p&&!f&&t!==124&&t!==62){var h;let t=P(e),n=l.position-l.lineStart;F(e,l),Gn(e,n,r,wn())&&((h=e.events[t.eventsLength])==null?void 0:h.type)===S.MAPPING?c=!0:F(e,t)}!c&&(d&&Bn(e,r,u)||Rn(e,r,u)||zn(e,r,u)||In(e,u)||Hn(e,r,n,u))&&(c=!0)}}else o===0&&(c=f&&Wn(e,i,u))}return d=d&&!c,!c&&(u.anchorStart!==k||u.tagStart!==k||d)&&(j(e,k,k,u.anchorStart,u.anchorEnd,u.tagStart,u.tagEnd,C.PLAIN),c=!0),e.depth--,c||u.anchorStart!==k||u.tagStart!==k}function Kn(e){if(e.lineIndent>0||e.input.charCodeAt(e.position)!==37)return!1;e.position++;let t=e.position;for(;e.input.charCodeAt(e.position)!==0&&!z(e.input.charCodeAt(e.position));)e.position++;let n=e.input.slice(t,e.position),r=[];for(n.length===0&&I(e,`directive name must not be less than one character in length`);e.input.charCodeAt(e.position)!==0&&!L(e.input.charCodeAt(e.position));){for(;R(e.input.charCodeAt(e.position));)e.position++;if(e.input.charCodeAt(e.position)===35||L(e.input.charCodeAt(e.position))||e.input.charCodeAt(e.position)===0)break;let t=e.position;for(;e.input.charCodeAt(e.position)!==0&&!z(e.input.charCodeAt(e.position));)e.position++;r.push(e.input.slice(t,e.position))}if(L(e.input.charCodeAt(e.position))&&kn(e),n===`YAML`){e.directives.some(e=>e.kind===`yaml`)&&I(e,`duplication of %YAML directive`),r.length!==1&&I(e,`YAML directive accepts exactly one argument`);let t=/^([0-9]+)\.([0-9]+)$/.exec(r[0]);t===null&&I(e,`ill-formed argument of the YAML directive`),parseInt(t[1],10)!==1&&I(e,`unacceptable YAML version of the document`),e.directives.push({kind:`yaml`,version:r[0]})}else if(n===`TAG`){r.length!==2&&I(e,`TAG directive accepts exactly two arguments`);let[t,n]=r;fn.test(t)||I(e,`ill-formed tag handle (first argument) of the TAG directive`),on.call(e.tagHandlers,t)&&I(e,`there is a previously declared suffix for "${t}" tag handle`),_n.test(n)||I(e,`ill-formed tag prefix (second argument) of the TAG directive`),e.tagHandlers[t]=n,e.directives.push({kind:`tag`,handle:t,prefix:n})}return!0}function qn(e){e.directives=[],e.tagHandlers=Object.create(null);let t=!1;for(H(e,!0);Kn(e);)t=!0,H(e,!0);let n=!1,r=!1,i=!0;if(e.lineIndent===0&&e.input.charCodeAt(e.position)===45&&e.input.charCodeAt(e.position+1)===45&&e.input.charCodeAt(e.position+2)===45&&B(e.input.charCodeAt(e.position+3))){n=!0;let t=e.line;e.position+=3,H(e,!0),i=e.line>t}else t&&I(e,`directives end mark is expected`);let a=e.events.length;if(!n&&e.position===e.lineStart&&e.input.charCodeAt(e.position)===46&&U(e)){let t=e.line;e.position+=3,H(e,!0),e.line===t&&e.position<e.length&&I(e,`end of the stream or a document separator is expected`);return}if(yn(e,n,!1),G(e,e.lineIndent-1,ln,!1,i,i)||N(e),H(e,!0),e.position===e.lineStart&&U(e)&&(r=e.input.charCodeAt(e.position)===46,r)){let t=e.line;e.position+=3,H(e,!0),e.line===t&&e.position<e.length&&I(e,`end of the stream or a document separator is expected`)}let o=e.events[a];(o==null?void 0:o.type)===S.DOCUMENT&&(o.explicitEnd=r),M(e),!r&&e.position<e.length&&!jn(e)&&I(e,`end of the stream or a document separator is expected`)}function Jn(e,t){let n=e.length,r=v(v(v({},vn),t),{},{input:`${e}\0`,length:n,position:0,line:0,lineStart:0,lineIndent:0,firstTabInLine:-1,depth:0,directives:[],tagHandlers:Object.create(null),events:[]}),i=e.indexOf(`\0`);for(i!==-1&&x.throwAt(e,i,`null byte is not allowed in input`,r.filename);r.position<r.length&&(An(r),H(r,!0),!(r.position>=r.length));){let e=r.position;qn(r),r.position===e&&I(r,`can not read a document`)}return r.events}var Yn=v(v({},vn),Kt);function Xn(e,t={}){let n=v(v({},Yn),t),r=String(e),i=Object.keys(vn),a=Object.keys(Kt);return an(Jn(r,Qe(n,i)),v(v({},Qe(n,a)),{},{source:r}))}function Zn(e,t,n){let r=null;typeof t==`function`?r=t:typeof t==`object`&&t&&(n=t);let i=Xn(e,n);if(r===null)return i;for(let e of i)r(e)}function Qn(e,t){let n=Xn(e,t);if(n.length===0)throw new x(`expected a document, but the input is empty`);if(n.length===1)return n[0];throw new x(`expected a single document in the stream, but found more`)}var K=Symbol(`INVALID`);function $n(e){let t=new Set([e.defaultScalarTag,e.defaultSequenceTag,e.defaultMappingTag].filter(e=>e!==void 0)),n=e.implicitScalarTags,r=e.tags.filter(e=>!(e.nodeKind===`scalar`&&e.implicit)&&!t.has(e)),i=e.tags.filter(e=>t.has(e));return[...n.map(e=>({tag:e,implicitTag:!0})),...r.map(e=>({tag:e,implicitTag:!1})),...i.map(e=>({tag:e,implicitTag:!0}))]}function er(e,t){for(let n=0,r=e.representTypes.length;n<r;n+=1){let{tag:r,implicitTag:i}=e.representTypes[n];if(r.identify(t)){let e;return e=r.matchByTagPrefix?r.representTagName(t):r.tagName,{tag:r,tagName:e,implicitTag:i}}}return null}function q(e,t){if(!e.noRefs&&typeof t==`object`&&t){let n=e.refs.get(t);if(n)return n.anchor===void 0&&(n.anchor=`ref_${e.refCounter++}`),{kind:`alias`,anchor:n.anchor}}let n=er(e,t);if(!n){if(t===void 0||e.skipInvalid)return K;throw new x(`unacceptable kind of an object to dump ${Object.prototype.toString.call(t)}`)}let{tag:r,tagName:i,implicitTag:a}=n,o=a?i:Wt(i);if(r.nodeKind===`scalar`)return{kind:`scalar`,tag:o,tagged:!a,style:C.PLAIN,value:r.represent(t)};if(r.nodeKind===`sequence`){let n=r.represent(t),i={kind:`sequence`,tag:o,tagged:!a,style:w.BLOCK,items:[]};e.noRefs||e.refs.set(t,i);for(let t=0,r=n.length;t<r;t+=1){let r=q(e,n[t]);r===K&&n[t]===void 0&&(r=q(e,null)),r!==K&&i.items.push(r)}return i}let s=r.represent(t),c={kind:`mapping`,tag:o,tagged:!a,style:w.BLOCK,items:[]};e.noRefs||e.refs.set(t,c);for(let[t,n]of s){let r=q(e,t);if(r===K)continue;let i=q(e,n);i!==K&&c.items.push({key:r,value:i})}return c}function tr(e,t,n={}){var r,i;let a=q({representTypes:$n(t),noRefs:(r=n.noRefs)!=null&&r,skipInvalid:(i=n.skipInvalid)!=null&&i,refs:new Map,refCounter:0},e);return[{contents:a===K?null:a,directives:[]}]}var nr=Symbol(`visit:break`),rr=Symbol(`visit:skip`);function J(e,t,n){let r=t(e,n);if(r===nr)return!0;if(r===rr)return!1;let i=n.depth+1;switch(e.kind){case`sequence`:for(let n of e.items)if(J(n,t,{depth:i,parent:e,isKey:!1}))return!0;break;case`mapping`:for(let{key:n,value:r}of e.items)if(J(n,t,{depth:i,parent:e,isKey:!0})||J(r,t,{depth:i,parent:e,isKey:!1}))return!0}return!1}function ir(e,t){for(let n of e)if(n.contents&&J(n.contents,t,{depth:0,parent:null,isKey:!1}))return}function Y(e,t){return!!(e&1<<t)}var ar={applyQuoteFlowKeysOption:sr,doubleQuoteForInvisibles:cr,doubleQuoteWhitespaceOnly:lr,applyForceQuotesOption:ur,tryLongOrMultilineAsBlock:dr,forbidRootBlockScalarWithIndentIndicator:fr,quoteInvalidPlain:pr,fallbackToDoubleQuoted:mr};function or(e){return e.presenterOptions.quoteStyle===`single`&&Y(e.allowedStylesMask,C.SINGLE_QUOTED)?C.SINGLE_QUOTED:C.DOUBLE_QUOTED}function sr(e){e.presenterOptions.quoteFlowKeys&&e.isKey&&e.flowOnly&&e.style===C.PLAIN&&(e.style=C.DOUBLE_QUOTED)}function cr(e){e.style===C.PLAIN&&/[\t\x7F-\xA0\u2028\u2029\uFEFF\uFFFE\uFFFF]/.test(e.node.value)&&(e.style=C.DOUBLE_QUOTED)}function lr(e){e.style===C.PLAIN&&/^\s+$/.test(e.node.value)&&(e.style=C.DOUBLE_QUOTED)}function ur(e){e.presenterOptions.forceQuotes&&(e.isKey||e.style!==C.PLAIN||e.node.tag===e.presenterOptions.schema.defaultScalarTag.tagName&&(e.style=e.node.value.includes(`
+`)?C.DOUBLE_QUOTED:or(e)))}function dr(e){if(e.style!==C.PLAIN||e.isKey)return;let t=e.node.value,n=t.indexOf(`
+`)!==-1;if(!Y(e.allowedStylesMask,C.LITERAL_BLOCK)){n&&(e.style=C.DOUBLE_QUOTED);return}let r=e.presenterOptions.lineWidth;if(r===-1){n&&(e.style=C.LITERAL_BLOCK);return}let i=Math.max(Math.min(r,40),r-e.shiftOfContent),a=0,o=!1;for(;a<=t.length;){let e=t.length,n=t.indexOf(`
+`,a);n!==-1&&(e=n);let r=t.slice(a,e);if(r.length>i&&r[0]!==` `&&/ [^ \t]/.test(r)&&(o=!0),n===-1)break;a=n+1}o?e.style=C.FOLDED_BLOCK:n&&(e.style=C.LITERAL_BLOCK)}function fr(e){e.parent===null&&(e.style===C.LITERAL_BLOCK||e.style===C.FOLDED_BLOCK)&&/^\n* /.test(e.node.value)&&(e.style=C.DOUBLE_QUOTED)}function pr(e){e.style===C.PLAIN&&!Y(e.allowedStylesMask,C.PLAIN)&&(e.style=or(e))}function mr(e){Y(e.allowedStylesMask,e.style)||(e.style=C.DOUBLE_QUOTED)}function X(e,t){return e|1<<t}var hr=`[\\x09\\x0A\\x0D\\x20-\\x7E\\x85\\xA0-\\uD7FF\\uE000-\\uFFFD\\u{10000}-\\u{10FFFF}]`,gr=`[\\n\\r]`,_r=`\\uFEFF`,vr=`[ \\t]`,yr=`(?:(?!(?:${gr}|${_r}))${hr})`,Z=`(?:(?!${vr})${yr})`,br=`[\\x09\\x20-\\uD7FF\\uE000-\\uFFFF\\u{10000}-\\u{10FFFF}]`,xr=`[-?:,\\[\\]{}#&*!|>'"%@\`]`,Sr=`[,\\[\\]{}]`,Cr=Z,wr=`(?:(?!${Sr})${Z})`,Tr=`(?:(?:(?!${xr})${Z})|[?:-](?=${Cr}))`,Er=`(?:(?:(?!${xr})${Z})|[?:-](?=${wr}))`,Dr=`(?:(?:(?![:#])${Cr})|:(?=${Cr}))#*`,Or=`(?:(?:(?![:#])${wr})|:(?=${wr}))#*`,kr=`(?:${vr}*${Dr})*`,Ar=`(?:${vr}*${Or})*`,jr=`${Tr}#*${kr}`,Mr=`${Er}#*${Ar}`,Nr=jr,Pr=Mr,Fr=`\\n+${Dr}${kr}`,Ir=`\\n+${Or}${Ar}`,Lr=`${jr}(?:${Fr})*`,Rr=`${Mr}(?:${Ir})*`,zr=RegExp(`^(?:${Lr})$`,`u`),Br=RegExp(`^(?:${Rr})$`,`u`),Vr=RegExp(`^(?:${Nr})$`,`u`),Hr=RegExp(`^(?:${Pr})$`,`u`),Ur=RegExp(`^(?:${br})*$`,`u`),Wr=RegExp(`^(?:${br}|\\n)*$`,`u`),Gr=RegExp(`^(?:${yr}|\\n)*$`,`u`),Kr=/^(?:---|\.\.\.)(?=$|[ \t\n\r])/,qr=/^(?:---|\.\.\.)(?=$|[ \t\n\r])/m;function Jr(e){let t=e.node.value;if(t!==``){if(!(e.isKey?e.flowOnly?Hr:Vr:e.flowOnly?Br:zr).test(t)||e.shiftOfFirstLine===0&&Kr.test(t))return!1;if(e.shiftOfContent===0){let e=t.indexOf(`
+`);if(e!==-1){let n=t.slice(e+1);if(qr.test(n))return!1}}}let n=e.presenterOptions.schema.checkImplicitScalarTag(t).tagName;return!(!e.node.tagged&&n!==e.node.tag||!e.node.tagged&&t===`=`&&n===e.presenterOptions.schema.defaultScalarTag.tagName)}function Yr(e){let t=e.node.value;if(!(e.isKey?Ur:Wr).test(t)||/[ \t]\n|\n[ \t]/.test(t))return!1;if(!e.isKey&&e.shiftOfContent===0){let e=t.indexOf(`
+`);if(e!==-1&&qr.test(t.slice(e+1)))return!1}return!0}function Xr(e){if(e.flowOnly||!Gr.test(e.node.value))return!1;let t=e.shiftOfContent-e.shiftOfParent;return!(t<1||t>9&&/^\n* /.test(e.node.value)||e.shiftOfContent===0&&qr.test(e.node.value))}function Zr(e){let t=X(0,C.DOUBLE_QUOTED);Jr(e)&&(t=X(t,C.PLAIN)),Yr(e)&&(t=X(t,C.SINGLE_QUOTED)),Xr(e)&&(t=X(X(t,C.LITERAL_BLOCK),C.FOLDED_BLOCK)),e.allowedStylesMask=t}function Qr(e){switch(e.style){case C.PLAIN:return $r(e);case C.SINGLE_QUOTED:return ei(e);case C.LITERAL_BLOCK:return ti(e);case C.FOLDED_BLOCK:return ni(e);case C.DOUBLE_QUOTED:return ri(e)}}function $r(e){return ii(e.node.value,e.shiftOfContent)}function ei(e){return`'${ii(e.node.value,e.shiftOfContent).replace(/'/g,`''`)}'`}function ti(e){let t=e.node.value;return`|`+si(t,e.shiftOfParent,e.shiftOfContent)+ci(ai(t,e.shiftOfContent))}function ni(e){let t=e.node.value,n=e.presenterOptions.lineWidth,r=1/0;return n!==-1&&(r=Math.max(Math.min(n,40),n-e.shiftOfContent)),`>`+si(t,e.shiftOfParent,e.shiftOfContent)+ci(ai(di(t,r),e.shiftOfContent))}function ri(e){return`"${mi(e.node.value)}"`}function ii(e,t){let n=e.indexOf(`
+`);if(n===-1)return e;let r=` `.repeat(t),i=e.slice(0,n),a=/(\n+)([^\n]*)/g;a.lastIndex=n;let o;for(;o=a.exec(e);){let e=o[1].length,t=o[2];i+=`
+`.repeat(e+1)+r+t}return i}function ai(e,t){let n=` `.repeat(t),r=0,i=``,a=e.length;for(;r<a;){let t,o=e.indexOf(`
+`,r);o===-1?(t=e.slice(r),r=a):(t=e.slice(r,o+1),r=o+1),t.length&&t!==`
+`&&(i+=n),i+=t}return i}function oi(e){return/^\n* /.test(e)}function si(e,t,n){let r=oi(e)?String(n-t):``,i=e[e.length-1]===`
+`;return`${r}${i&&(e[e.length-2]===`
+`||e===`
+`)?`+`:i?``:`-`}\n`}function ci(e){return e[e.length-1]===`
+`?e.slice(0,-1):e}function li(e){return e===` `||e===`	`}function ui(e,t){if(e===``||li(e[0]))return e;let n=/ [^ \t]/g,r,i=0,a,o=0,s=0,c=``;for(;r=n.exec(e);)s=r.index,s-i>t&&(a=o>i?o:s,c+=`\n${e.slice(i,a)}`,i=a+1),o=s;return c+=`
+`,e.length-i>t&&o>i?c+=`${e.slice(i,o)}\n${e.slice(o+1)}`:c+=e.slice(i),c.slice(1)}function di(e,t){let n=/(\n+)([^\n]*)/g,r=e.indexOf(`
+`);r===-1&&(r=e.length),n.lastIndex=r;let i=ui(e.slice(0,r),t),a=e[0]===`
+`||li(e[0]),o,s;for(;s=n.exec(e);){let e=s[1],n=s[2];o=n!==``&&li(n[0]),i+=e+(!a&&!o&&n!==``?`
+`:``)+ui(n,t),a=o}return i}var fi=/["\\\x00-\x1F\x7F-\xA0\u2028\u2029\uD800-\uDFFF\uFEFF\uFFFE\uFFFF]/gu;function pi(e){switch(e){case`\0`:return`\\0`;case`\x07`:return`\\a`;case`\b`:return`\\b`;case`	`:return`\\t`;case`
+`:return`\\n`;case`\v`:return`\\v`;case`\f`:return`\\f`;case`\r`:return`\\r`;case`\x1B`:return`\\e`;case`"`:return`\\"`;case`\\`:return`\\\\`;case``:return`\\N`;case`\xA0`:return`\\_`;case`\u2028`:return`\\L`;case`\u2029`:return`\\P`}let t=e.charCodeAt(0),n=t.toString(16).toUpperCase();return t<=255?`\\x${`0`.repeat(2-n.length)}${n}`:`\\u${`0`.repeat(4-n.length)}${n}`}function mi(e){return e.replace(fi,pi)}var hi=10,gi={indent:2,seqNoIndent:!1,seqInlineFirst:!0,lineWidth:80,flowBracketPadding:!1,flowSkipCommaSpace:!1,flowSkipColonSpace:!1,quoteFlowKeys:!1,quoteStyle:`single`,forceQuotes:!1,scalarStyleRules:Object.keys(ar).map(e=>Reflect.get(ar,e)),tagBeforeAnchor:!1};function _i(e){return e.tagged?e.tag:Wt(e.tag)}function vi(e){let t=v(v({},gi),e);return t.flowSkipColonSpace&&(t.quoteFlowKeys=!0),v(v({},t),{},{defaultScalarTagName:t.schema.defaultScalarTag.tagName,openEnded:!1})}function yi(e,t){return`\n${` `.repeat(e.indent*t)}`}function bi(e,t,n,r,i,a){return{node:t,parent:n,level:r,isKey:i,flowOnly:a,shiftOfParent:r===0?-1:e.indent*(r-1),shiftOfContent:e.indent*Math.max(1,r),shiftOfFirstLine:i&&!a?e.indent*(r-1):r===0?0:e.indent*r,presenterOptions:e,allowedStylesMask:0,style:t.style}}function xi(e,t,n){let r=``;for(let i=0,a=n.items.length;i<a;i+=1){let a=Q(e,t,n.items[i],n,{}).text;i>0&&(r+=`,${e.flowSkipCommaSpace?``:` `}`),r+=a}let i=e.flowBracketPadding&&n.items.length>0?` `:``;return`[${i}${r}${i}]`}function Si(e,t,n,r){let i=``;for(let a=0,o=n.items.length;a<o;a+=1){let o=Q(e,t+1,n.items[a],n,{block:!0,compact:e.seqInlineFirst,isblockseq:!0}).text;(!r||i!==``)&&(i+=yi(e,t)),o===``||hi===o.charCodeAt(0)?i+=`-`:i+=`- `,i+=o}return i}function Ci(e,t,n){let r=``;for(let{key:i,value:a}of n.items){let o=``;r!==``&&(o+=`,${e.flowSkipCommaSpace?``:` `}`);let s=Q(e,t,i,n,{iskey:!0}),c=s.text,l=Q(e,t,a,n,{}).text,u=e.flowSkipColonSpace||l===``?``:` `,d=i.kind===`scalar`&&s.noBody&&(i.tagged||i.anchor!==void 0),f=i.kind===`alias`||d?` `:``;o+=`${c}${f}:${u}${l}`,r+=o}let i=e.flowBracketPadding&&r!==``?` `:``;return`{${i}${r}${i}}`}function wi(e,t,n,r){let i=``;for(let a=0,o=n.items.length;a<o;a+=1){let o=``;(!r||i!==``)&&(o+=yi(e,t));let{key:s,value:c}=n.items[a],l=(s.kind===`mapping`||s.kind===`sequence`)&&s.style===w.BLOCK&&s.items.length!==0||s.kind===`scalar`&&(s.style===C.LITERAL_BLOCK||s.style===C.FOLDED_BLOCK),u=l?Q(e,t+1,s,n,{block:!0,compact:!0,isblockseq:!Ti(e,s,t+1)}):Q(e,t+1,s,n,{block:!0,compact:!0,iskey:!0}),d=u.text,f=s.kind===`scalar`&&s.value.indexOf(`
+`)!==-1,p=d.length>1024&&/^[\s\S]{1025}/u.test(d),m=l||f||p;m&&(d&&hi===d.charCodeAt(0)?o+=`?`:o+=`? `),o+=d,m&&(o+=yi(e,t));let h=Q(e,t+1,c,n,{block:!0,compact:m,isblockseq:m&&!Ti(e,c,t+1)}).text,ee=s.kind===`scalar`&&u.noBody&&(s.tagged||s.anchor!==void 0),te=!m&&(s.kind===`alias`||ee)?` `:``;h===``||hi===h.charCodeAt(0)?o+=`${te}:`:o+=`${te}: `,o+=h,i+=o}return i}function Ti(e,t,n){return t.kind===`alias`||t.tagged||t.anchor!==void 0||e.indent<2&&n>0}function Q(e,t,n,r,i){var a;if(n.kind===`alias`)return e.openEnded=!1,{text:`*${n.anchor}`,noBody:!1};let{block:o=!1,iskey:s=!1,isblockseq:c=!1}=i,l=(a=i.compact)!=null&&a,u=n.anchor!==void 0;Ti(e,n,t)&&(l=!1);let d,f=n.tagged,p=o&&(n.kind===`mapping`||n.kind===`sequence`)&&n.style===w.BLOCK&&n.items.length!==0;if(n.kind===`mapping`)d=p?wi(e,t,n,l):Ci(e,t,n);else if(n.kind===`sequence`)d=p?e.seqNoIndent&&!c&&t>0?Si(e,t-1,n,l):Si(e,t,n,l):xi(e,t,n);else{let i=bi(e,n,r,t,s,!o);Zr(i);for(let t of e.scalarStyleRules)t(i);d=Qr(i),e.openEnded=(i.style===C.LITERAL_BLOCK||i.style===C.FOLDED_BLOCK)&&(n.value===`
+`||n.value.endsWith(`
+
+`)),f=n.tagged||d===``&&i.flowOnly&&(r==null?void 0:r.kind)===`sequence`&&!u||i.style!==C.PLAIN&&n.tag!==e.defaultScalarTagName}(n.kind===`mapping`||n.kind===`sequence`)&&!p&&(e.openEnded=!1),p&&l&&t>0&&e.indent>2&&(d=`${` `.repeat(e.indent-2)}${d}`);let m=d===``,h=d;if(f||u){let t=[],r=f?_i(n):null,i=u?`&${n.anchor}`:null;e.tagBeforeAnchor?(r!==null&&t.push(r),i!==null&&t.push(i)):(i!==null&&t.push(i),r!==null&&t.push(r));let a=d===``||d.charCodeAt(0)===hi?``:` `;h=`${t.join(` `)}${a}${d}`}return{text:h,noBody:m}}function Ei(e){return(e.kind===`sequence`||e.kind===`mapping`)&&e.style===w.BLOCK&&e.items.length!==0&&!e.tagged&&e.anchor===void 0}function Di(e){let t=``;for(let n of e.directives){if(n.kind===`yaml`){t+=`%YAML ${n.version}\n`;continue}let{handle:e,prefix:r}=n;t+=`%TAG ${e} ${r}\n`}return t}function Oi(e,t){let n=vi(t),r=``,i=!1;for(let t=0;t<e.length;t+=1){let a=e[t];n.openEnded=!1;let o=Di(a),s=o!==``,c=a.explicitStart||s||t>0&&!i;if(r+=o,a.contents===null)c&&(r+=`---
+`);else if(c){let e=Q(n,0,a.contents,null,{block:!0,compact:!0}).text,t=e===``?``:s||Ei(a.contents)?`
+`:` `;r+=`---${t}${e}\n`}else r+=Q(n,0,a.contents,null,{block:!0,compact:!0}).text+`
+`;i=a.explicitEnd||n.openEnded,i&&(r+=`...
+`)}return r}var ki=v(v({},gi),{},{schema:ft,skipInvalid:!1,noRefs:!1,flowLevel:-1,sortKeys:!1,transform:()=>{}});function Ai(e,t){let n=String(e),r=String(t);return n<r?-1:+(n>r)}function ji(e,t){for(let r of e){let e=new Map;if(ir([r],n=>{n.kind!==`alias`&&n.anchor!==void 0&&e.set(n.anchor,n),n.kind===`mapping`&&n.items.sort((e,n)=>t(e.key.kind===`scalar`?e.key.value:``,n.key.kind===`scalar`?n.key.value:``))}),e.size===0)continue;function n(t){if(t.anchor!==void 0){let n=e.get(t.anchor);if(!n)return{kind:`alias`,anchor:t.anchor};e.delete(t.anchor),t=n}if(t.kind===`sequence`)for(let e=0;e<t.items.length;e++)t.items[e]=n(t.items[e]);else if(t.kind===`mapping`)for(let e of t.items)e.key=n(e.key),e.value=n(e.value);return t}r.contents&&(r.contents=n(r.contents))}}function Mi(e,t={}){let n=v(v({},ki),t),r=tr(e,n.schema,{noRefs:n.noRefs,skipInvalid:n.skipInvalid});return n.sortKeys&&ji(r,n.sortKeys===!0?Ai:n.sortKeys),n.flowLevel>=0&&ir(r,(e,t)=>{if(!(t.depth<n.flowLevel))return(e.kind===`sequence`||e.kind===`mapping`)&&(e.style=w.FLOW),rr}),n.transform(r),Oi(r,v(v({},Qe(n,Object.keys(gi))),{},{schema:n.schema}))}var $=-1;function Ni(e){return`tagStart`in e&&e.tagStart!==$?e.tagStart:`anchorStart`in e&&e.anchorStart!==$?e.anchorStart:`valueStart`in e&&e.valueStart!==$?e.valueStart:`start`in e?e.start:0}function Pi(e,t){return t.tagStart===$?``:e.source.slice(t.tagStart,t.tagEnd)}function Fi(e,t){return t.anchorStart===$?void 0:e.source.slice(t.anchorStart,t.anchorEnd)}function Ii(e,t){let n=It(e.source,t),r=Pi(e,t),i,a=!1;return r===``?i=t.style===C.PLAIN?e.schema.resolveImplicitScalarTag(n).tag.tagName:e.schema.defaultScalarTag.tagName:(a=!0,i=r),{kind:`scalar`,tag:i,tagged:a,style:t.style,anchor:Fi(e,t),value:n}}function Li(e,t,n){let r=Pi(e,t),i,a=!1;return r===``?i=n:(i=r,a=!0),{tag:i,tagged:a,style:t.style,anchor:Fi(e,t)}}function Ri(e,t){let n=e.frames[e.frames.length-1];n.kind===`document`?n.doc.contents=t:n.kind===`sequence`?n.node.items.push(t):n.key?(n.node.items.push({key:n.key,value:t}),n.key=null):n.key=t}function zi(e,t){let n={source:t.source,schema:t.schema,eventIndex:0,position:0,frames:[],documents:[]};for(;n.eventIndex<e.length;){let t=e[n.eventIndex++];switch(n.position=Ni(t),t.type){case S.DOCUMENT:{let e={contents:null,explicitStart:t.explicitStart,explicitEnd:t.explicitEnd,directives:t.directives};n.frames.push({kind:`document`,doc:e});break}case S.SCALAR:Ri(n,Ii(n,t));break;case S.SEQUENCE:{let{tag:e,tagged:r,style:i,anchor:a}=Li(n,t,`tag:yaml.org,2002:seq`),o={kind:`sequence`,tag:e,tagged:r,style:i,anchor:a,items:[]};n.frames.push({kind:`sequence`,node:o});break}case S.MAPPING:{let{tag:e,tagged:r,style:i,anchor:a}=Li(n,t,`tag:yaml.org,2002:map`),o={kind:`mapping`,tag:e,tagged:r,style:i,anchor:a,items:[]};n.frames.push({kind:`mapping`,node:o,key:null});break}case S.ALIAS:Ri(n,{kind:`alias`,anchor:n.source.slice(t.anchorStart,t.anchorEnd)});break;case S.POP:{let e=n.frames.pop();if(e.kind===`mapping`&&e.key)throw Error(`incomplete mapping pair in event stream`);e.kind===`document`?n.documents.push(e.doc):Ri(n,e.node);break}}}return n.documents}var Bi=S.DOCUMENT,Vi=S.SEQUENCE,Hi=S.MAPPING,Ui=S.SCALAR,Wi=S.ALIAS,Gi=S.POP,Ki=C.PLAIN,qi=C.SINGLE_QUOTED,Ji=C.DOUBLE_QUOTED,Yi=C.LITERAL_BLOCK,Xi=C.FOLDED_BLOCK,Zi=w.BLOCK,Qi=w.FLOW,$i=T.CLIP,ea=T.STRIP,ta=T.KEEP;e.CHOMPING_CLIP=$i,e.CHOMPING_KEEP=ta,e.CHOMPING_MODE=T,e.CHOMPING_STRIP=ea,e.COLLECTION_STYLE=w,e.COLLECTION_STYLE_BLOCK=Zi,e.COLLECTION_STYLE_FLOW=Qi,e.CORE_SCHEMA=ut,e.DEFAULT_SCALAR_STYLE_RULES=ar,e.DUMP_SCHEMA=ft,e.EVENT_ALIAS=Wi,e.EVENT_DOCUMENT=Bi,e.EVENT_ID=S,e.EVENT_MAPPING=Hi,e.EVENT_POP=Gi,e.EVENT_SCALAR=Ui,e.EVENT_SEQUENCE=Vi,e.FAILSAFE_SCHEMA=b,e.JSON_SCHEMA=lt,e.NOT_RESOLVED=t,e.SCALAR_STYLE=C,e.SCALAR_STYLE_DOUBLE_QUOTED=Ji,e.SCALAR_STYLE_FOLDED_BLOCK=Xi,e.SCALAR_STYLE_LITERAL_BLOCK=Yi,e.SCALAR_STYLE_PLAIN=Ki,e.SCALAR_STYLE_SINGLE_QUOTED=qi,e.Schema=y,e.VISIT_BREAK=nr,e.VISIT_SKIP=rr,e.YAML11_SCHEMA=dt,e.YAMLException=x,e.binaryTag=Ue,e.boolCoreTag=p,e.boolJsonTag=ee,e.boolYaml11Tag=re,e.constructFromEvents=an,e.defineMappingTag=i,e.defineScalarTag=n,e.defineSequenceTag=r,e.dump=Mi,e.eventsToAst=zi,e.floatCoreTag=Ee,e.floatJsonTag=Me,e.floatYaml11Tag=Re,e.getScalarValue=It,e.intCoreTag=le,e.intJsonTag=he,e.intYaml11Tag=be,e.jsToAst=tr,e.legacyMapTag=_t,e.load=Qn,e.loadAll=Zn,e.mapTag=tt,e.mergeTag=ze,e.nullCoreTag=s,e.nullJsonTag=c,e.nullYaml11Tag=u,e.omapTag=$e,e.pairsTag=et,e.parseEvents=Jn,e.present=Oi,e.realMapTag=pt,e.seqTag=Xe,e.setTag=nt,e.strTag=a,e.timestampTag=Ye,e.visit=ir});
+</script>
+</body>
+</html>
